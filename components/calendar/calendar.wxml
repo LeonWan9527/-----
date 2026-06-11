@@ -1,0 +1,30 @@
+<view class="calendar">
+  <view class="calendar-header">
+    <view class="month-btn" bindtap="prevMonth">‹</view>
+    <text class="month-title">{{year}}年{{month}}月</text>
+    <view class="month-btn" bindtap="nextMonth">›</view>
+  </view>
+
+  <view class="weekday-row">
+    <view class="weekday" wx:for="{{weekdays}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <view class="calendar-grid">
+    <view
+      class="day-cell {{item.empty ? 'empty' : ''}}"
+      wx:for="{{days}}"
+      wx:key="id"
+      data-date="{{item.date}}"
+      data-empty="{{item.empty}}"
+      bindtap="onDayTap"
+    >
+      <view class="day-inner {{item.today ? 'today' : ''}} {{item.type}}">
+        <text class="day-text">{{item.day}}</text>
+        <view wx:if="{{item.type === 'period-recorded'}}" class="flow-bars flow-{{item.flowLevel}}">
+          <view wx:for="{{item.flowBars}}" wx:key="*this" class="flow-bar"></view>
+        </view>
+        <view wx:if="{{item.type === 'period-predicted'}}" class="mark predicted"></view>
+      </view>
+    </view>
+  </view>
+</view>

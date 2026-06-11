@@ -1,0 +1,58 @@
+.container {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #fff8f8;
+}
+
+.empty {
+  padding: 160rpx 32rpx;
+  text-align: center;
+}
+
+.empty-title {
+  display: block;
+  font-size: 34rpx;
+  color: #333333;
+  font-weight: 700;
+}
+
+.empty-desc {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.item {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 107, 0.08);
+}
+
+.item-date {
+  display: block;
+  font-size: 30rpx;
+  color: #333333;
+  font-weight: 700;
+}
+
+.item-note {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.item-meta {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #999999;
+}

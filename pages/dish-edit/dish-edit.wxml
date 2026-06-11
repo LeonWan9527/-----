@@ -1,0 +1,165 @@
+<view class="container">
+  <view class="header">
+    <text class="title">{{isEdit ? '编辑菜品' : '菜品管理'}}</text>
+    <view class="btn-add" bindtap="addDish" wx:if="{{!isEdit}}">
+      <text class="add-icon">+</text>
+      <text>添加菜品</text>
+    </view>
+    <view class="btn-back" bindtap="goBack" wx:if="{{isEdit}}">
+      <text>返回列表</text>
+    </view>
+  </view>
+
+  <view class="dish-list" wx:if="{{!isEdit}}">
+    <view class="dish-item card animate-fade-in" wx:for="{{dishes}}" wx:key="_id" style="animation-delay: {{index * 0.05}}s">
+      <view class="dish-main" bindtap="editDish" data-id="{{item._id}}">
+        <image class="dish-img" src="{{item.image || '/images/default.png'}}" mode="aspectFill"></image>
+        <view class="dish-info">
+          <text class="dish-name">{{item.name}}</text>
+          <view class="dish-meta">
+            <view class="category-tag">
+              <text>{{item.category}}</text>
+            </view>
+            <text class="dish-price" wx:if="{{item.price > 0}}">¥{{item.price}}</text>
+            <text class="dish-price free" wx:elif="{{item.price === 0}}">免费</text>
+          </view>
+        </view>
+      </view>
+      <view class="dish-actions">
+        <view class="btn-edit" bindtap="editDish" data-id="{{item._id}}">
+          <text class="edit-icon">✏️</text>
+          <text>编辑</text>
+        </view>
+        <view class="btn-delete" bindtap="deleteDish" data-id="{{item._id}}">
+          <text class="delete-icon"> ️</text>
+          <text>删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{dishes.length === 0 && !loading && !isEdit}}">
+    <text class="empty-icon"> </text>
+    <text class="empty-text">暂无菜品</text>
+    <text class="empty-hint">点击上方按钮添加</text>
+  </view>
+
+  <view class="edit-form animate-slide-up" wx:if="{{isEdit}}">
+    <view class="form-section">
+      <view class="form-header">
+        <text class="form-icon"> </text>
+        <text class="form-title">基本信息</text>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">菜品名称 <text class="required">*</text></text>
+        <view class="input-wrapper">
+          <input 
+            class="form-input" 
+            value="{{formData.name}}" 
+            bindinput="onInput" 
+            data-field="name" 
+            placeholder="请输入菜品名称"
+            placeholder-class="placeholder"
+          />
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">分类</text>
+        <picker class="picker" value="{{categoryIndex}}" range="{{categories}}" bindchange="onCategoryChange">
+          <view class="picker-content">
+            <text>{{categories[categoryIndex] || '请选择分类'}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="label">价格（输入0显示免费，不能为负数）</text>
+        <view class="input-wrapper">
+          <input 
+            class="form-input" 
+            type="digit" 
+            value="{{formData.price}}" 
+            bindinput="onInput" 
+            data-field="price" 
+            placeholder="请输入价格"
+            placeholder-class="placeholder"
+          />
+        </view>
+        <text class="price-hint" wx:if="{{priceError}}" style="color: #ff4444;">{{priceError}}</text>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-header">
+        <text class="form-icon"> ️</text>
+        <text class="form-title">图片</text>
+      </view>
+      
+      <view class="form-item">
+        <view class="upload-btn" bindtap="chooseImage">
+          <image wx:if="{{formData.image}}" src="{{formData.image}}" mode="aspectFill" class="preview-img"></image>
+          <view wx:else class="upload-placeholder">
+            <text class="upload-icon"> </text>
+            <text class="upload-text">上传图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-section">
+      <view class="form-header">
+        <text class="form-icon"> </text>
+        <text class="form-title">详细信息</text>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">热量</text>
+        <view class="input-wrapper">
+          <input 
+            class="form-input" 
+            value="{{formData.calories}}" 
+            bindinput="onInput" 
+            data-field="calories" 
+            placeholder="如：200千卡"
+            placeholder-class="placeholder"
+          />
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">详细信息</text>
+        <view class="input-wrapper">
+          <textarea 
+            class="form-textarea" 
+            value="{{formData.description}}" 
+            bindinput="onInput" 
+            data-field="description" 
+            placeholder="请输入菜品描述"
+            placeholder-class="placeholder"
+          />
+        </view>
+      </view>
+
+      <view class="form-item">
+        <text class="label">配料表</text>
+        <view class="input-wrapper">
+          <textarea 
+            class="form-textarea" 
+            value="{{formData.ingredients}}" 
+            bindinput="onInput" 
+            data-field="ingredients" 
+            placeholder="请输入配料表"
+            placeholder-class="placeholder"
+          />
+        </view>
+      </view>
+    </view>
+
+    <view class="btn-save" bindtap="saveDish">
+      <text>保存菜品</text>
+    </view>
+  </view>
+</view>

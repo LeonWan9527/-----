@@ -1,0 +1,93 @@
+<view wx:if="{{visible}}" class="mask" bindtap="onClose">
+  <view class="panel" catchtap="stopPropagation">
+    <view class="panel-header">
+      <text class="panel-title">记录今天状态</text>
+      <text class="panel-date">{{form.date}}</text>
+    </view>
+
+    <view wx:if="{{isEdit}}" class="info-card">
+      <text class="info-title">只会修改这一天</text>
+      <text class="info-desc">不会联动前后日期，已记录的其他天会保持原样</text>
+      <text wx:if="{{session}}" class="info-desc">本次经期第 {{session.currentDay}} 天，共 {{session.length}} 天</text>
+    </view>
+
+    <view wx:else class="section">
+      <view class="section-title">连续记录天数</view>
+      <text class="section-tip">从这一天开始快速补记，已记录日期不会被覆盖</text>
+      <view class="options">
+        <view
+          wx:for="{{durationOptions}}"
+          wx:key="*this"
+          class="option {{form.duration === item ? 'active' : ''}}"
+          data-days="{{item}}"
+          bindtap="onSelectDuration"
+        >
+          {{item}}天
+        </view>
+      </view>
+      <text class="duration-preview">将创建 {{form.duration}} 天记录，从 {{form.date}} 开始</text>
+    </view>
+
+    <view class="section">
+      <view class="section-title">流量</view>
+      <view class="options">
+        <view
+          wx:for="{{flowOptions}}"
+          wx:key="value"
+          class="option {{form.flow === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onSelectFlow"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">痛经</view>
+      <view class="options">
+        <view
+          wx:for="{{painOptions}}"
+          wx:key="value"
+          class="option {{form.pain === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onSelectPain"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">情绪</view>
+      <view class="options">
+        <view
+          wx:for="{{moodOptions}}"
+          wx:key="value"
+          class="option {{form.mood === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onSelectMood"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">备注</view>
+      <textarea
+        class="note"
+        maxlength="80"
+        placeholder="可以简单记一下今天的感受"
+        value="{{form.note}}"
+        bindinput="onNoteInput"
+      />
+    </view>
+
+    <view class="actions">
+      <view class="action ghost" bindtap="onClose">取消</view>
+      <view wx:if="{{form.id}}" class="action danger" bindtap="onDelete">删除当天</view>
+      <view class="action primary" bindtap="onSave">保存</view>
+    </view>
+  </view>
+</view>

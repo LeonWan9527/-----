@@ -1,0 +1,735 @@
+不要忘咯 · 功能模块
+
+定位：生活事件的倒计时管家，支持循环提醒与心情记录
+平台：微信小程序
+核心理念：本地存储、隐私安全、灵活循环、温暖陪伴
+
+目录
+产品概述
+
+功能清单
+
+页面结构
+
+数据存储方案
+
+核心算法引擎
+
+UI/UX设计规范
+
+提醒与通知设计
+
+使用说明
+
+开发规范
+
+一、产品概述
+1.1 产品定位
+一款生活事件的倒计时管家，帮助你记住重要的日子，无论是单次的旅行、考试，还是循环的每月纪念日、家人生日，都能一目了然。支持提前多级提醒，还可每天写下期待心情。
+
+1.2 目标用户
+记不住恋爱/结婚纪念日的年轻人
+
+需要管理家人生日、长辈寿辰的家庭成员
+
+有考试、旅行、项目截止等时间管理需求的学生和职场人
+
+希望通过记录心情来期待某一天的到来的人
+
+1.3 核心差异化
+维度	普通倒计时工具	本小程序
+事件类型	仅一次	一次+循环（每月/每年/每周等）
+提醒方式	单次	多级提前提醒（当天/3天/7天/30天）
+情感互动	无	每日心情记录，生成期待卡片
+隐私	云端同步	完全本地存储
+二、功能清单
+MVP阶段（必须实现）
+创建倒计时事件（名称、目标日期、图标/颜色）
+
+首页列表展示所有事件，按剩余天数排序
+
+倒计时天数显示（大数字+进度条）
+
+当天提醒（微信服务通知）
+
+每日心情记录（文字+表情）
+
+事件编辑、删除、归档
+
+公历/农历日期支持
+
+全部数据本地存储
+
+v1.1阶段（循环与多级提醒）
+循环事件支持（每天/每周/每月/每年）
+
+每月固定日期循环（如每月25号）
+
+每月第N个星期几循环（如每月第二个周六）
+
+多级提醒设置（当天/提前1天/3天/7天/30天）
+
+自定义提醒文案
+
+农历循环事件（每年农历生日）
+
+v1.2阶段（体验增强）
+循环事件自定义间隔（每2天/每3周/每2月等）
+
+心情时间线展示
+
+到期后自动生成心情卡片（可保存/分享）
+
+循环事件暂停/恢复
+
+历史已到期事件归档查看
+
+数据导出（CSV）
+
+三、页面结构
+text
+pages/
+├── index/          # 首页倒计时列表
+├── add/            # 新建/编辑事件
+├── detail/         # 事件详情 + 心情时间线
+├── history/        # 历史已到期/已归档事件
+└── settings/       # 设置页
+3.1 首页（index）
+顶部区域
+
+今日日期 + 一句温暖文案（如“距离下一个惊喜还有…”）
+
+筛选标签：全部 | 进行中 | 已暂停
+
+事件列表
+每个事件卡片展示：
+
+左侧：大号剩余天数数字
+
+右侧上：事件名称
+
+右侧下：目标日期（公历/农历显示）+ 下次提醒时间
+
+循环标识：🔄 “每月25号”
+
+进度条：从创建日到目标日的视觉进度
+
+背景色/图标：用户自定义的颜色和图标
+
+排序规则
+
+即将到来（30天内）的事件置顶，按剩余天数升序
+
+超过30天的事件按剩余天数降序（远的排后面）
+
+已暂停的事件折叠显示
+
+快捷操作
+
+右下角悬浮“+”按钮，快速新建事件
+
+左滑事件卡片：编辑/暂停/删除
+
+3.2 新建/编辑页（add）
+基础信息
+
+事件名称（必填）
+
+事件类型：一次性 | 循环
+
+目标日期：日期选择器，支持公历/农历切换
+
+事件图标：预设20+图标（🎂🎁💍✈️📚🏠💊🐱🎓💰等）
+
+标签颜色：6种柔和色系
+
+循环设置（仅循环事件显示）
+
+循环频率：每天 / 每周 / 每两周 / 每月 / 每年 / 自定义间隔
+
+对于“每月”：选择每月几号，或选择“第N个星期几”
+
+对于“每周/每两周”：选择星期几（可多选）
+
+结束条件：永不 / 重复N次 / 指定日期
+
+是否农历循环
+
+提醒设置
+
+多级提醒开关：
+
+当天提醒
+
+提前1天
+
+提前3天
+
+提前7天
+
+提前30天
+
+自定义提醒时间（默认上午9:00）
+
+自定义提醒文案（可留空，使用默认文案）
+
+保存
+
+校验事件名称、日期
+
+保存后返回首页，列表自动刷新
+
+3.3 事件详情页（detail）
+顶部倒计时
+
+超大号剩余天数，单位（天/小时，若小于24小时显示小时）
+
+一句鼓励/期待文案（随机或自定义）
+
+进度条
+
+显示从创建日期到目标日期的进度百分比
+
+心情记录区域
+
+“今天想写什么？” 输入框 + 表情选择器（😍😊😤🥺😴）
+
+提交后加入下方心情时间线
+
+心情时间线
+
+倒序展示每天的心情记录
+
+每条显示：日期、表情、文字内容
+
+长按可删除
+
+操作按钮
+
+编辑事件
+
+暂停/恢复循环
+
+删除事件（二次确认）
+
+3.4 历史页（history）
+展示所有已到期（一次性事件）或已结束（循环终止/手动归档）的事件
+
+每个卡片显示：事件名称、目标日期、实际完成状态
+
+点击可查看当时的心情记录（只读模式）
+
+支持永久删除
+
+3.5 设置页（settings）
+全局默认提醒设置（新建事件时的默认值）
+
+数据导出按钮
+
+清除所有数据（二次确认）
+
+关于/反馈
+
+四、数据存储方案
+4.1 存储键名
+键名	内容	类型
+countdown_events	所有事件数组	Array
+countdown_settings	用户设置	Object
+4.2 事件数据结构
+javascript
+{
+  "id": "evt_123456",                    // 唯一标识
+  "title": "每月恋爱纪念日",              // 事件名称
+  "type": "recurring",                  // 'once' 一次性 | 'recurring' 循环
+  "targetDate": "2026-06-25",           // 当前有效目标日期（公历字符串 YYYY-MM-DD）
+  "isLunar": false,                     // 是否为农历目标日期
+  
+  // 循环规则（仅type=recurring时有效）
+  "recurring": {
+    "frequency": "monthly",             // 'daily' | 'weekly' | 'biweekly' | 'monthly' | 'yearly' | 'custom'
+    "interval": 1,                      // 间隔数（每1个月、每2周等）
+    "dayOfMonth": 25,                   // 每月几号（frequency=monthly且非weekOfMonth模式时）
+    "dayOfWeek": null,                  // 星期几（frequency=weekly时，0=周日...6=周六）
+    "weekOfMonth": null,                // { week: 2, day: 6 } 表示第二个周六（week:1-4, day:0-6）
+    "isLunarRecurring": false,          // 循环是否按农历计算
+    "endCondition": {                   // 结束条件
+      "type": "never",                  // 'never' | 'count' | 'date'
+      "value": null                     // count时为数字，date时为日期字符串
+    },
+    "repeatCount": 0                    // 已循环次数（用于count条件）
+  },
+  
+  // 提醒配置
+  "reminders": [
+    {
+      "daysBefore": 3,                  // 提前天数（0=当天）
+      "time": "09:00",                  // 提醒时间
+      "message": "还有3天就是纪念日啦，别忘了准备礼物🎁"  // 自定义提醒文案
+    }
+  ],
+  
+  // 心情记录
+  "moods": [
+    {
+      "date": "2026-06-10",            // 记录日期
+      "emoji": "😍",                   // 表情
+      "text": "还有15天，好期待！"      // 文字内容
+    }
+  ],
+  
+  // 展示属性
+  "color": "#FF6B6B",                  // 标签颜色
+  "icon": "heart",                     // 图标标识
+  "isPaused": false,                   // 是否暂停
+  "archived": false,                   // 是否归档（手动/自动结束）
+  "createdAt": "2026-06-01T10:00:00",  // 创建时间
+  "updatedAt": "2026-06-10T20:15:00"   // 最后更新时间
+}
+4.3 设置数据结构
+javascript
+{
+  "defaultReminders": [0, 1, 3],       // 新建事件时的默认提醒节点（天数）
+  "defaultReminderTime": "09:00",      // 默认提醒时间
+  "hasGrantedSubscribe": false,        // 是否已授权服务通知
+  "lastExportDate": null               // 上次导出时间
+}
+五、核心算法引擎
+创建文件 utils/countdown-engine.js
+
+javascript
+/**
+ * 倒计时合集 · 核心引擎 v1.2
+ * 负责：日期计算、循环推进、提醒判断、心情卡片生成
+ */
+
+// ==================== 工具函数 ====================
+
+function parseDate(dateStr) {
+  const parts = dateStr.split('-');
+  return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
+}
+
+function formatDate(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function daysBetween(d1, d2) {
+  const a = typeof d1 === 'string' ? parseDate(d1) : new Date(d1);
+  const b = typeof d2 === 'string' ? parseDate(d2) : new Date(d2);
+  a.setHours(0,0,0,0);
+  b.setHours(0,0,0,0);
+  return Math.round((b - a) / (1000 * 60 * 60 * 24));
+}
+
+function getToday() {
+  const d = new Date();
+  d.setHours(0,0,0,0);
+  return d;
+}
+
+// ==================== 循环计算 ====================
+
+/**
+ * 根据循环规则计算下一个目标日期
+ * @param {Object} event - 事件对象
+ * @param {Date} fromDate - 从哪个日期开始算（通常是当前targetDate的Date对象）
+ * @returns {String|null} 下一个目标日期 YYYY-MM-DD，若已结束返回null
+ */
+function calculateNextOccurrence(event, fromDate = null) {
+  if (event.type !== 'recurring') return null;
+  
+  const rule = event.recurring;
+  const currentTarget = fromDate || parseDate(event.targetDate);
+  const today = getToday();
+  
+  // 检查结束条件
+  if (rule.endCondition.type === 'count' && rule.repeatCount >= rule.endCondition.value) {
+    return null; // 已达到循环次数上限
+  }
+  if (rule.endCondition.type === 'date') {
+    const endDate = parseDate(rule.endCondition.value);
+    if (currentTarget > endDate) return null;
+  }
+  
+  let nextDate = new Date(currentTarget);
+  const originalDay = nextDate.getDate(); // 用于处理月底溢出
+  
+  switch (rule.frequency) {
+    case 'daily':
+      nextDate.setDate(nextDate.getDate() + rule.interval);
+      break;
+      
+    case 'weekly':
+      nextDate.setDate(nextDate.getDate() + 7 * rule.interval);
+      break;
+      
+    case 'biweekly':
+      nextDate.setDate(nextDate.getDate() + 14 * rule.interval);
+      break;
+      
+    case 'monthly':
+      // 先加月份
+      nextDate.setMonth(nextDate.getMonth() + rule.interval);
+      // 处理月底溢出：如果原日期是31号，新月份没有31号，自动调整为最后一天
+      if (rule.dayOfMonth) {
+        const lastDayOfNewMonth = new Date(nextDate.getFullYear(), nextDate.getMonth() + 1, 0).getDate();
+        const targetDay = Math.min(rule.dayOfMonth, lastDayOfNewMonth);
+        nextDate.setDate(targetDay);
+      } else if (rule.weekOfMonth) {
+        // 计算第N个星期几
+        nextDate.setDate(1); // 回到当月1号
+        const { week, day } = rule.weekOfMonth;
+        let firstDayOfWeek = nextDate.getDay(); // 当月1号是周几
+        let dayOffset = (day - firstDayOfWeek + 7) % 7; // 到第一个目标星期几的天数
+        let targetDate = 1 + dayOffset + (week - 1) * 7;
+        let lastDay = new Date(nextDate.getFullYear(), nextDate.getMonth() + 1, 0).getDate();
+        if (targetDate > lastDay) targetDate -= 7; // 如果超出当月，取上一周（例如第五个周六可能只有四周）
+        nextDate.setDate(targetDate);
+      }
+      break;
+      
+    case 'yearly':
+      nextDate.setFullYear(nextDate.getFullYear() + rule.interval);
+      // 处理闰年2月29日
+      if (currentTarget.getMonth() === 1 && currentTarget.getDate() === 29) {
+        if (!isLeapYear(nextDate.getFullYear())) {
+          nextDate.setDate(28);
+        }
+      }
+      break;
+      
+    case 'custom':
+      // 自定义间隔，按天/周/月解析（简单实现：假设存储的是天数）
+      if (rule.customUnit === 'day') nextDate.setDate(nextDate.getDate() + rule.customValue);
+      else if (rule.customUnit === 'week') nextDate.setDate(nextDate.getDate() + rule.customValue * 7);
+      else if (rule.customUnit === 'month') {
+        nextDate.setMonth(nextDate.getMonth() + rule.customValue);
+      }
+      break;
+  }
+  
+  // 如果推进后日期仍然 <= 今天，递归继续推进
+  if (nextDate <= today) {
+    // 为递归构造一个新的event对象，其中targetDate已更新
+    const updatedEvent = { ...event, targetDate: formatDate(nextDate) };
+    // 增加循环计数（如果适用）
+    if (rule.endCondition.type === 'count') {
+      updatedEvent.recurring = { ...rule, repeatCount: rule.repeatCount + 1 };
+    }
+    return calculateNextOccurrence(updatedEvent);
+  }
+  
+  return formatDate(nextDate);
+}
+
+function isLeapYear(year) {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+// ==================== 倒计时计算 ====================
+
+/**
+ * 计算事件剩余天数
+ */
+function getRemainingDays(event) {
+  const today = getToday();
+  const target = parseDate(event.targetDate);
+  const diff = daysBetween(today, target);
+  return diff; // 正数=未来，负数=已过期，0=今天
+}
+
+/**
+ * 判断事件是否已到期（今天或已过）
+ */
+function isExpired(event) {
+  return getRemainingDays(event) <= 0;
+}
+
+/**
+ * 检查事件是否需要更新目标日期（循环事件且已过期时）
+ */
+function checkAndUpdateEvent(event) {
+  if (event.type === 'once' || event.isPaused) return event;
+  
+  if (isExpired(event)) {
+    const nextDate = calculateNextOccurrence(event);
+    if (nextDate) {
+      return {
+        ...event,
+        targetDate: nextDate,
+        recurring: {
+          ...event.recurring,
+          repeatCount: event.recurring.repeatCount + 1
+        },
+        updatedAt: new Date().toISOString()
+      };
+    } else {
+      // 循环结束，归档
+      return { ...event, archived: true, updatedAt: new Date().toISOString() };
+    }
+  }
+  return event;
+}
+
+// ==================== 心情卡片生成 ====================
+
+/**
+ * 生成事件到期时的心情回顾卡片内容
+ */
+function generateMoodCard(event) {
+  const moods = event.moods || [];
+  if (moods.length === 0) return null;
+  
+  const sorted = [...moods].sort((a, b) => a.date.localeCompare(b.date));
+  const emojiCount = {};
+  sorted.forEach(m => {
+    emojiCount[m.emoji] = (emojiCount[m.emoji] || 0) + 1;
+  });
+  const topEmoji = Object.keys(emojiCount).reduce((a, b) => emojiCount[a] > emojiCount[b] ? a : b, '😊');
+  
+  return {
+    title: event.title,
+    targetDate: event.targetDate,
+    totalDays: sorted.length,
+    topEmoji: topEmoji,
+    entries: sorted.slice(-10), // 最近10条
+    summary: `在等待的${sorted.length}天里，你最常感到${topEmoji}`
+  };
+}
+
+// ==================== 提醒判断 ====================
+
+/**
+ * 检查今天是否需要提醒某个事件
+ * @returns Array<{ eventId, message, time }>
+ */
+function getTodayReminders(events) {
+  const today = formatDate(getToday());
+  const reminders = [];
+  
+  events.forEach(event => {
+    if (event.isPaused || event.archived) return;
+    
+    const remaining = getRemainingDays(event);
+    event.reminders.forEach(r => {
+      if (remaining === r.daysBefore) {
+        reminders.push({
+          eventId: event.id,
+          title: event.title,
+          message: r.message || getDefaultMessage(r.daysBefore, event.title),
+          time: r.time
+        });
+      }
+    });
+  });
+  
+  return reminders;
+}
+
+function getDefaultMessage(daysBefore, title) {
+  if (daysBefore === 0) return `今天就是「${title}」啦！`;
+  if (daysBefore === 1) return `明天就是「${title}」，准备好了吗？`;
+  if (daysBefore === 3) return `还有3天就是「${title}」，别忘咯~`;
+  if (daysBefore === 7) return `「${title}」倒计时7天，可以开始准备了`;
+  if (daysBefore === 30) return `「${title}」还有一个月，提前规划起来`;
+  return `「${title}」即将到来`;
+}
+
+// ==================== 导出 ====================
+
+module.exports = {
+  parseDate,
+  formatDate,
+  daysBetween,
+  getToday,
+  calculateNextOccurrence,
+  getRemainingDays,
+  isExpired,
+  checkAndUpdateEvent,
+  generateMoodCard,
+  getTodayReminders
+};
+六、UI/UX设计规范
+6.1 色彩系统
+用途	色值	说明
+主色调	#FF6B6B	温暖红，用于重要数字、按钮
+次要色	#4ECDC4	清新绿，用于进度条、已完成
+背景色	#F7F7F7	浅灰背景
+卡片背景	#FFFFFF	白色卡片
+主文字	#333333	深灰
+次文字	#999999	浅灰
+进度条底色	#E8E8E8	
+事件标签颜色（用户可选）：
+
+#FF6B6B 珊瑚红
+
+#4ECDC4 薄荷绿
+
+#45B7D1 天蓝
+
+#F9CA24 暖黄
+
+#A29BFE 淡紫
+
+#FF9FF3 粉红
+
+6.2 图标预设
+提供30个常用emoji图标供选择：
+🎂🎁💍💒✈️🚗📚📝🏠💊🐱🐶🎓💰💼🎵🎬🏖️🎄🎃🎉❤️🌟🌙🍰👶🤰👵📅✅
+
+6.3 交互细节
+下拉刷新：首页下拉时重新检查循环事件是否需要更新日期
+
+触感反馈：新建事件、记录心情时调用 wx.vibrateShort()
+
+左滑操作：事件卡片左滑露出编辑/暂停/删除按钮
+
+空状态：首页无事件时显示插画+“创建第一个倒计时吧”
+
+加载动画：心情卡片生成时显示小动画
+
+6.4 提醒隐私保护
+服务通知文案不显示敏感信息，示例：
+
+纪念日：“明天是个特别的日子✨”（不暴露“纪念日”字样）
+
+考试：“重要日期临近，做好准备📚”
+
+生日：“有位重要的人要过生日了🎂”
+
+七、提醒与通知设计
+7.1 提醒触发流程
+用户在小程序内订阅服务通知模板（首次使用时引导）
+
+小程序端定时（或用户打开时）调用 getTodayReminders() 检查今天需要提醒的事件
+
+调用微信服务通知接口发送提醒
+
+如果用户未打开小程序，可通过云函数定时触发器实现（需后端支持，或者采用“用户打开小程序时补发”的简化方案）
+
+7.2 纯本地提醒方案（简化版）
+由于要求本地存储、无后端，提醒采用“打开时检查”模式：
+
+用户每次打开小程序，自动检查今天是否需要提醒
+
+如果需要提醒且用户已订阅消息，弹窗请求发送服务通知
+
+在事件详情页和首页顶部展示下一个提醒时间
+
+小程序订阅消息模板（需申请）：
+
+模板关键词：事件名称、提醒时间、备注
+
+示例：待办提醒 模板，thing1=事件名称，date2=提醒时间，thing3=备注
+
+八、使用说明
+8.1 快速开始
+打开小程序，点击右下角“+”创建第一个倒计时
+
+输入事件名称，选择目标日期
+
+设置是否循环（如每月25号）
+
+开启提醒（建议至少开启当天和提前1天）
+
+保存后，首页即可看到剩余天数
+
+每天可以进入事件详情页，写下今天的心情
+
+8.2 循环事件说明
+每月固定日期：如“每月25号”，无论月份大小，会自动调整（如无31号则取30号）
+
+每周几：如“每周六”，每个周六都会触发
+
+农历循环：如“每年农历八月十五”，系统会自动将农历转换为公历计算（需农历库支持）
+
+暂停循环：可在详情页暂停，暂停期间不会更新日期，恢复后继续
+
+8.3 心情卡片
+事件到期当天，自动生成心情回顾卡片，包含等待期间最常用的表情和最近的心情记录
+
+卡片可保存到相册或分享给微信好友
+
+分享内容不包含具体日期，仅展示心情摘要
+
+8.4 数据管理
+所有数据存储在手机本地，删除小程序数据即丢失
+
+建议定期在设置页导出CSV备份
+
+清除数据操作不可恢复，请谨慎
+
+8.5 常见问题
+Q：为什么循环事件没有自动更新日期？
+A：请确保没有暂停该事件，且结束条件未达到。打开小程序时会自动检查并更新。
+
+Q：提醒会准时发送吗？
+A：提醒依赖微信服务通知，需要您保持订阅状态。打开小程序时会立即检查今天的提醒并触发。
+
+Q：可以设置农历循环吗？
+A：支持每年农历循环（如农历生日）。纯公历循环也支持。
+
+九、开发规范
+9.1 技术栈
+微信小程序原生框架
+
+日期处理：纯JavaScript Date + 农历转换库（如lunar-javascript）
+
+本地存储：wx.Storage API
+
+提醒：微信服务通知（订阅消息模板）
+
+9.2 目录结构
+text
+miniprogram/
+├── pages/
+│   ├── index/              # 首页
+│   ├── add/                # 新建/编辑
+│   ├── detail/             # 详情+心情
+│   ├── history/            # 历史
+│   └── settings/           # 设置
+├── utils/
+│   ├── countdown-engine.js # 核心算法引擎 ★
+│   ├── lunar.js            # 农历转换库（可选）
+│   └── storage.js          # 存储封装
+├── components/
+│   ├── event-card/         # 事件卡片组件
+│   └── mood-timeline/      # 心情时间线组件
+├── app.js
+├── app.json
+└── app.wxss
+9.3 开发注意事项
+农历库：推荐使用 lunar-javascript 或 solarlunar，注意打包体积。
+
+订阅消息：必须引导用户授权，否则无法发送提醒。
+
+循环计算准确性：充分考虑月末、闰年、闰月等边界情况。
+
+性能：首页列表优化，事件数量不超过100条时保持流畅。
+
+审核：类目选择“工具-信息查询”，避免涉及社交或UGC内容。
+
+9.4 小程序配置示例
+json
+{
+  "pages": [
+    "pages/index/index",
+    "pages/add/add",
+    "pages/detail/detail",
+    "pages/history/history",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarTitleText": "倒计时合集",
+    "navigationBarBackgroundColor": "#FF6B6B",
+    "navigationBarTextStyle": "white"
+  },
+  "permission": {
+    "scope.subscribeMessage": {
+      "desc": "用于发送事件提醒"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+<view class="container">
+  <view class="header">
+    <text class="title">{{isEdit ? '编辑门店' : '新增门店'}}</text>
+    <text class="subtitle">{{isEdit ? '修改门店信息' : '记录美味发现'}}</text>
+  </view>
+
+  <view class="space-info" wx:if="{{spaceStatus}}">
+    <text class="space-text">空间使用：{{spaceStatus.currentStores}}/{{spaceStatus.maxStores}}</text>
+    <text class="space-family" wx:if="{{spaceStatus.isInFamily}}">（家庭共享空间）</text>
+  </view>
+
+  <view class="form animate-fade-in">
+    <view class="info-card">
+      <view class="card-header">
+        <view class="card-icon-wrapper">
+          <text class="card-icon"> </text>
+        </view>
+        <text class="card-title">门店信息</text>
+      </view>
+
+      <view class="card-body">
+        <view class="info-row">
+          <view class="info-label">
+            <text>门店名称</text>
+          </view>
+          <view class="info-input-wrapper">
+            <input 
+              class="info-input" 
+              value="{{formData.name}}" 
+              bindinput="onInput" 
+              data-field="name" 
+              placeholder="请输入门店名称"
+              placeholder-class="placeholder"
+            />
+          </view>
+        </view>
+
+        <view class="divider"></view>
+
+        <view class="info-row">
+          <view class="info-label">
+            <text>门店位置</text>
+          </view>
+          <view class="info-input-wrapper">
+            <view class="location-input-row">
+              <input 
+                class="info-input location-text" 
+                value="{{formData.address}}" 
+                bindinput="onInput" 
+                data-field="address" 
+                placeholder="点击右侧按钮选择位置"
+                placeholder-class="placeholder"
+              />
+              <view class="location-btn" bindtap="chooseLocation">
+                <text>📍</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="divider"></view>
+
+        <view class="info-row">
+          <view class="info-label">
+            <text>门店分类</text>
+          </view>
+          <view class="info-input-wrapper">
+            <picker class="picker" value="{{categoryIndex}}" range="{{categories}}" bindchange="onCategoryChange">
+              <view class="picker-row">
+                <text class="picker-text">{{categories[categoryIndex] || '请选择分类'}}</text>
+                <text class="picker-arrow">›</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+
+        <view class="divider"></view>
+
+        <view class="info-row">
+          <view class="info-label">
+            <text>评分</text>
+          </view>
+          <view class="info-input-wrapper">
+            <view class="rating-picker">
+              <view class="star {{item <= formData.rating ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this" bindtap="setRating" data-rating="{{item}}">
+                <text>⭐</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="divider"></view>
+
+        <view class="info-row">
+          <view class="info-label">
+            <text>图片</text>
+          </view>
+          <view class="info-input-wrapper">
+            <view class="upload-btn" bindtap="chooseImage">
+              <image wx:if="{{formData.image}}" src="{{formData.image}}" mode="aspectFill" class="preview-img"></image>
+              <view wx:else class="upload-placeholder">
+                <text class="upload-icon"> </text>
+                <text class="upload-text">上传图片</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="divider"></view>
+
+        <view class="info-row remark-row">
+          <view class="info-label">
+            <text>备注</text>
+          </view>
+          <view class="info-input-wrapper">
+            <textarea 
+              class="info-textarea" 
+              value="{{formData.remark}}" 
+              bindinput="onInput" 
+              data-field="remark" 
+              placeholder="添加备注，如：推荐菜品、人均消费等"
+              placeholder-class="placeholder"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="btn-save" bindtap="saveStore">
+      <text>{{isEdit ? '保存修改' : '保存门店'}}</text>
+    </view>
+  </view>
+</view>

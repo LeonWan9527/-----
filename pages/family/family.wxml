@@ -1,0 +1,126 @@
+<view class="container">
+  <view class="header">
+    <view class="header-bg">
+      <view class="header-content">
+        <text class="title">家庭空间</text>
+        <text class="subtitle">与家人共享美食收藏</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <view class="content" wx:if="{{!loading}}">
+    <!-- 空间状态 -->
+    <view class="status-card animate-fade-in">
+      <view class="status-header">
+        <text class="status-icon">{{isInFamily ? ' ' : ' '}}</text>
+        <text class="status-title">{{spaceStatus.isInFamily ? '家庭共享空间' : '个人空间'}}</text>
+      </view>
+      <view class="status-info">
+        <view class="status-item">
+          <text class="status-label">已使用</text>
+          <text class="status-value">{{spaceStatus.currentStores}}</text>
+        </view>
+        <view class="status-item">
+          <text class="status-label">总容量</text>
+          <text class="status-value">{{spaceStatus.maxStores}}</text>
+        </view>
+        <view class="status-item">
+          <text class="status-label">成员</text>
+          <text class="status-value">{{family ? family.members.length : 1}}人</text>
+        </view>
+      </view>
+      <view class="status-bar">
+        <view class="status-progress" style="width: {{spaceStatus.currentStores / spaceStatus.maxStores * 100}}%"></view>
+      </view>
+    </view>
+
+    <!-- 邀请按钮 -->
+    <view class="action-card animate-fade-in" style="animation-delay: 0.1s" wx:if="{{!showInviteInput}}">
+      <view class="action-btn" bindtap="showInvite">
+        <text class="action-icon">✉️</text>
+        <text class="action-text">邀请家人加入</text>
+        <text class="action-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 邀请输入 -->
+    <view class="invite-card animate-fade-in" wx:if="{{showInviteInput}}">
+      <view class="invite-header">
+        <text class="invite-title">邀请家人</text>
+        <view class="invite-close" bindtap="hideInvite">
+          <text>×</text>
+        </view>
+      </view>
+      <view class="invite-body">
+        <input class="invite-input" value="{{inviteeId}}" bindinput="onInviteInput" placeholder="输入家人的小程序用户ID" />
+        <view class="invite-btn" bindtap="sendInvite">
+          <text>发送邀请</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 收到的邀请 -->
+    <view class="section animate-fade-in" style="animation-delay: 0.15s" wx:if="{{invites.length > 0}}">
+      <view class="section-header">
+        <text class="section-icon"> </text>
+        <text class="section-title">收到的邀请</text>
+      </view>
+      <view class="invite-list">
+        <view class="invite-item" wx:for="{{invites}}" wx:key="_id">
+          <view class="invite-info">
+            <text class="invite-from">来自：{{item.inviterId}}</text>
+            <text class="invite-time">{{item.createTime}}</text>
+          </view>
+          <view class="invite-actions">
+            <view class="btn-accept" bindtap="acceptInvite" data-id="{{item._id}}">
+              <text>接受</text>
+            </view>
+            <view class="btn-reject" bindtap="rejectInvite" data-id="{{item._id}}">
+              <text>拒绝</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 家庭成员 -->
+    <view class="section animate-fade-in" style="animation-delay: 0.2s" wx:if="{{family}}">
+      <view class="section-header">
+        <text class="section-icon"> </text>
+        <text class="section-title">家庭成员</text>
+      </view>
+      <view class="member-list">
+        <view class="member-item" wx:for="{{family.members}}" wx:key="*this">
+          <view class="member-avatar">
+            <text>{{index === 0 ? ' ' : ' '}}</text>
+          </view>
+          <view class="member-info">
+            <text class="member-name">{{index === 0 ? '我（管理员）' : '成员'}}</text>
+            <text class="member-id">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-card animate-fade-in" style="animation-delay: 0.25s">
+      <view class="action-btn" bindtap="goToStores">
+        <text class="action-icon"> </text>
+        <text class="action-text">查看门店列表</text>
+        <text class="action-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 退出按钮 -->
+    <view class="exit-section animate-fade-in" style="animation-delay: 0.3s" wx:if="{{family}}">
+      <view class="btn-exit" bindtap="exitFamily">
+        <text>退出家庭空间</text>
+      </view>
+    </view>
+  </view>
+</view>

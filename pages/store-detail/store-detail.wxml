@@ -1,0 +1,103 @@
+<view class="container">
+  <view class="header animate-fade-in">
+    <image class="store-img" src="{{store.image || '/images/default-store.png'}}" mode="aspectFill"></image>
+    <view class="header-overlay">
+      <view class="header-content">
+        <text class="store-name">{{store.name}}</text>
+        <view class="store-meta">
+          <view class="category-tag" wx:if="{{store.category}}">
+            <text>{{store.category}}</text>
+          </view>
+          <view class="rating" wx:if="{{store.rating}}">
+            <text wx:for="{{store.rating}}" wx:key="*this" wx:for-item="star">⭐</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="import-banner" wx:if="{{fromShare}}">
+      <view class="import-content">
+        <text class="import-icon"> </text>
+        <text class="import-text">这是分享的门店，收藏后可添加到你的列表</text>
+      </view>
+      <view class="import-btn" bindtap="importStore">
+        <text>收藏到我的</text>
+      </view>
+    </view>
+
+    <view class="section card animate-fade-in" style="animation-delay: 0.1s" wx:if="{{store.address}}">
+      <view class="section-header">
+        <text class="section-icon"> </text>
+        <text class="section-title">位置信息</text>
+      </view>
+      <view class="section-body">
+        <view class="address-info">
+          <text class="address-text">{{store.address}}</text>
+          <view class="address-actions">
+            <view class="action-btn copy" bindtap="copyAddress">
+              <text class="action-icon"> </text>
+              <text>复制</text>
+            </view>
+            <view class="action-btn navigate" bindtap="navigateToStore" wx:if="{{store.latitude && store.longitude}}">
+              <text class="action-icon"> </text>
+              <text>导航</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section card animate-fade-in" style="animation-delay: 0.15s" wx:if="{{!store.address}}">
+      <view class="section-header">
+        <text class="section-icon"> </text>
+        <text class="section-title">位置信息</text>
+      </view>
+      <view class="section-body">
+        <text class="no-data">暂无位置信息</text>
+      </view>
+    </view>
+
+    <view class="section card animate-fade-in" style="animation-delay: 0.2s" wx:if="{{store.remark}}">
+      <view class="section-header">
+        <text class="section-icon"> </text>
+        <text class="section-title">备注</text>
+      </view>
+      <view class="section-body">
+        <text class="remark-text">{{store.remark}}</text>
+      </view>
+    </view>
+
+    <view class="section card animate-fade-in" style="animation-delay: 0.3s">
+      <view class="section-header">
+        <text class="section-icon"> </text>
+        <text class="section-title">其他信息</text>
+      </view>
+      <view class="section-body">
+        <view class="info-item">
+          <text class="info-label">创建时间</text>
+          <text class="info-value">{{createTime}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">更新时间</text>
+          <text class="info-value">{{updateTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer animate-fade-in" style="animation-delay: 0.4s" wx:if="{{!fromShare}}">
+    <view class="footer-btns">
+      <view class="btn-share" bindtap="onShareTap">
+        <button class="share-button" open-type="share">
+          <text> </text>
+          <text>分享</text>
+        </button>
+      </view>
+      <view class="btn-edit" bindtap="editStore">
+        <text>编辑门店</text>
+      </view>
+    </view>
+  </view>
+</view>

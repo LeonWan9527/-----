@@ -1,0 +1,63 @@
+<view class="container">
+  <view wx:if="{{isSettingUp}}" class="lock-card">
+    <view class="lock-icon">🔒</view>
+    <text class="lock-title">设置密码锁</text>
+    <text class="lock-desc">设置后进入宝宝不难受需验证密码</text>
+
+    <view class="input-group">
+      <text class="input-label">4位数字密码</text>
+      <input
+        class="lock-input"
+        type="number"
+        maxlength="4"
+        password
+        placeholder="输入4位数字"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <view class="input-group">
+      <text class="input-label">确认密码</text>
+      <input
+        class="lock-input"
+        type="number"
+        maxlength="4"
+        password
+        placeholder="再次输入"
+        value="{{confirmPassword}}"
+        bindinput="onConfirmPasswordInput"
+      />
+    </view>
+
+    <text wx:if="{{errorMsg}}" class="error-msg">{{errorMsg}}</text>
+
+    <view class="lock-btn primary" bindtap="setPassword">确认设置</view>
+    <view class="lock-btn ghost" bindtap="goBack">返回</view>
+  </view>
+
+  <view wx:else class="lock-card">
+    <view class="lock-icon">🔒</view>
+    <text class="lock-title">输入密码</text>
+    <text class="lock-desc">请输入4位数字密码解锁</text>
+
+    <view class="input-group">
+      <input
+        class="lock-input large"
+        type="number"
+        maxlength="4"
+        password
+        placeholder="····"
+        value="{{inputPassword}}"
+        bindinput="onPasswordInput"
+        bindconfirm="verifyPassword"
+        focus="{{true}}"
+      />
+    </view>
+
+    <text wx:if="{{errorMsg}}" class="error-msg">{{errorMsg}}</text>
+
+    <view class="lock-btn primary" bindtap="verifyPassword">解锁</view>
+    <view class="lock-btn ghost" bindtap="disableLock">关闭密码锁</view>
+  </view>
+</view>

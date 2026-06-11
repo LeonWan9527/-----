@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="placeholder-card">
+    <view class="placeholder-icon">📤</view>
+    <text class="placeholder-title">分享卡片</text>
+    <text class="placeholder-desc">生成加密卡片分享给伴侣或闺蜜，不暴露具体日期</text>
+    <view class="placeholder-tag">即将上线</view>
+    <text class="placeholder-note">此功能会在后续版本中开放，敬请期待</text>
+  </view>
+</view>

@@ -1,0 +1,51 @@
+<view class="container">
+  <view class="card" wx:if="{{summary}}">
+    <text class="card-title">近况摘要</text>
+    <view class="summary-grid">
+      <view class="summary-item">
+        <text class="summary-value">{{summary.avgCycle}}</text>
+        <text class="summary-label">平均周期</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">{{summary.avgPeriodLength}}</text>
+        <text class="summary-label">平均经期</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">{{summary.totalRecords}}</text>
+        <text class="summary-label">记录次数</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-value">{{summary.regularityLabel}}</text>
+        <text class="summary-label">规律程度</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="card-title">最近 6 个月记录概览</text>
+    <view wx:if="{{monthSummary.length === 0}}" class="empty">记录 2 次以上，就能看到趋势啦</view>
+    <view wx:else class="trend-list">
+      <view class="trend-item" wx:for="{{monthSummary}}" wx:key="month">
+        <view class="trend-main">
+          <text class="trend-month">{{item.month}}</text>
+          <text class="trend-desc">{{item.recordCount > 1 ? item.recordCount + '次记录' : '1次记录'}}</text>
+        </view>
+        <text class="trend-length">共{{item.totalDays}}天</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="card-title">周期节奏</text>
+    <view wx:if="{{trends.length === 0}}" class="empty">当记录形成完整周期后，这里会更有参考价值</view>
+    <view wx:else class="trend-list">
+      <view class="trend-item" wx:for="{{trends}}" wx:key="date">
+        <view class="trend-main">
+          <text class="trend-month">{{item.month}}</text>
+          <text class="trend-desc">{{item.date}}</text>
+        </view>
+        <text class="trend-length">{{item.length}}天</text>
+      </view>
+    </view>
+  </view>
+</view>

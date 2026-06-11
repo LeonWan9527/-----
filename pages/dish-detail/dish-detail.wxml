@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="header animate-fade-in">
+    <image class="dish-img" src="{{dish.image || '/images/default.png'}}" mode="aspectFill"></image>
+    <view class="dish-overlay">
+      <view class="dish-basic">
+        <text class="dish-name">{{dish.name}}</text>
+        <view class="dish-price-tag">
+          <text class="price-symbol">¥</text>
+          <text class="price-value">{{dish.price || '0'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="content">
+    <view class="section card animate-fade-in" style="animation-delay: 0.1s">
+      <view class="section-header">
+        <text class="section-icon"> </text>
+        <text class="section-title">分类</text>
+      </view>
+      <view class="section-body">
+        <view class="category-tag">
+          <text>{{dish.category || '未分类'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section card animate-fade-in" style="animation-delay: 0.2s">
+      <view class="section-header">
+        <text class="section-icon"> </text>
+        <text class="section-title">热量</text>
+      </view>
+      <view class="section-body">
+        <text class="section-content">{{dish.calories || '暂无数据'}}</text>
+      </view>
+    </view>
+
+    <view class="section card animate-fade-in" style="animation-delay: 0.3s">
+      <view class="section-header">
+        <text class="section-icon"> </text>
+        <text class="section-title">详细信息</text>
+      </view>
+      <view class="section-body">
+        <text class="section-content">{{dish.description || '暂无详细信息'}}</text>
+      </view>
+    </view>
+
+    <view class="section card animate-fade-in" style="animation-delay: 0.4s">
+      <view class="section-header">
+        <text class="section-icon"> </text>
+        <text class="section-title">配料表</text>
+      </view>
+      <view class="section-body">
+        <text class="section-content">{{dish.ingredients || '暂无配料信息'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

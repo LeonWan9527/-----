@@ -1,0 +1,134 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF5F5 0%, #FFE8E8 100%);
+}
+
+.header {
+  margin-bottom: 40rpx;
+}
+
+.header-bg {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 50%, #FFA07A 100%);
+  padding: 48rpx 40rpx 40rpx;
+  border-radius: 0 0 40rpx 40rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8rpx 32rpx rgba(255, 107, 107, 0.3);
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.2);
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.9);
+}
+
+.header-icon {
+  width: 100rpx;
+  height: 100rpx;
+  background: rgba(255,255,255,0.25);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.icon {
+  font-size: 52rpx;
+}
+
+.modules {
+  padding: 0 32rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.module-card {
+  display: flex;
+  align-items: center;
+  padding: 32rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 107, 0.1);
+  transition: all 0.3s ease;
+}
+
+.module-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.15);
+}
+
+.module-icon-wrapper {
+  width: 80rpx;
+  height: 80rpx;
+  background: #FFE8E8;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.module-icon {
+  font-size: 40rpx;
+}
+
+.module-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.module-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.module-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.module-arrow {
+  font-size: 40rpx;
+  color: #FF6B6B;
+  font-weight: 300;
+}
+
+.footer {
+  margin-top: 80rpx;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #999;
+  letter-spacing: 2rpx;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+  opacity: 0;
+}

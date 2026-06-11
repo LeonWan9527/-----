@@ -1,0 +1,78 @@
+.container {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: #fff8f8;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 107, 0.08);
+}
+
+.card-title {
+  display: block;
+  font-size: 30rpx;
+  color: #333333;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.setting-row:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.arrow {
+  font-size: 32rpx;
+  color: #ccc;
+}
+
+.number-input {
+  width: 160rpx;
+  height: 72rpx;
+  border-radius: 18rpx;
+  background: #fff5f5;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.save-btn,
+.danger-btn {
+  height: 88rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.save-btn {
+  margin-top: 12rpx;
+  background: linear-gradient(135deg, #ff6b6b, #ffa07a);
+  color: #ffffff;
+}
+
+.danger-btn {
+  background: #fff1f1;
+  color: #e74c3c;
+}
+
+.tip {
+  font-size: 24rpx;
+  color: #999999;
+  line-height: 1.8;
+}

@@ -1,0 +1,861 @@
+首页导航新增模块：宝贝的小助手
+定位：极简、私密、本地化的女性经期追踪工具
+平台：微信小程序嵌入一个功能模块
+核心理念：无需注册、数据本地存储、打开即用
+
+目录
+产品概述
+
+功能清单
+
+页面结构
+
+数据存储方案
+
+核心算法引擎
+
+UI/UX设计规范
+
+隐私与安全设计
+
+使用说明
+
+开发规范
+
+一、产品概述
+1.1 产品定位
+一款“用完即走”的轻量经期记录工具，不做社区、不做商城、不做内容资讯，只专注做好“记录+预测+提醒”这件事。
+
+1.2 目标用户
+希望简单记录经期、不想注册账号的女生
+
+对隐私敏感、不愿将健康数据上传云端的用户
+
+需要靠谱经期/排卵期预测的备孕或避孕辅助用户
+
+1.3 核心差异化
+维度	传统经期App	本小程序
+注册	必须手机号/微信登录	无需注册
+数据存储	云端	完全本地
+启动速度	有闪屏/广告	首屏即日历
+功能复杂度	社区/商城/内容	仅记录+预测+提醒
+隐私风险	数据在服务端	数据不出手机
+二、功能清单
+MVP阶段（必须实现）
+月历视图，经期日期用红色圆点标记
+
+点击日期快速记录/取消经期
+
+记录流量（少量/中量/大量/点滴）
+
+记录痛经程度（无/轻微/明显/剧烈）
+
+记录情绪（开心/平静/低落/烦躁）
+
+预测下次经期开始日和结束日
+
+平均周期、平均经期天数自动计算
+
+全部数据本地存储（wx.setStorageSync）
+
+经期前一天微信服务通知提醒
+
+v1.1阶段（核心增强）
+排卵日计算与显示（浅蓝色圆环标记）
+
+可孕期区间显示（半透明色带）
+
+当前所处周期阶段提示（经期/卵泡期/排卵期/黄体期）
+
+简单图表：近6个月周期长度趋势
+
+数据导出为CSV文件
+
+手势密码或指纹锁进入
+
+v1.2阶段（体验增强）
+情绪记录时间线
+
+历史记录列表查看与编辑
+
+备注功能（文字自由记录）
+
+服药提醒（每日定时服务通知）
+
+分享给伴侣/闺蜜的加密卡片（24小时失效）
+
+三、页面结构
+text
+├── pages/
+│   ├── index/          # 首页（日历+今日状态）
+│   ├── record/         # 记录详情弹窗/半屏
+│   ├── history/        # 历史记录列表
+│   ├── chart/          # 周期趋势图表
+│   ├── settings/       # 设置页
+│   ├── lock/           # 密码锁页
+│   └── share/          # 分享卡片页
+3.1 首页（index）
+顶部状态卡片：当前周期阶段 + 距离下次经期天数
+
+例："黄体期 · 距下次经期约5天"
+
+例："经期第2天 · 预计持续3天"
+
+月份切换栏：左右箭头切换月份，点击回到今天
+
+日历主体：
+
+经期日：红色实心圆
+
+预测经期日：红色空心圆
+
+排卵日：蓝色实心圆
+
+可孕期：浅蓝色底色区间
+
+今天：灰色圆圈勾边
+
+底部快捷栏：今日记录入口、设置入口
+
+3.2 记录弹窗（半屏弹出）
+日期显示
+
+经期开关（是/否经期日）
+
+流量选择：🩸· 🩸🩸· 🩸🩸🩸· 点滴
+
+痛经程度：😊· 😐· 😣· 😫
+
+情绪选择：😄· 😐· 😔· 😤
+
+备注输入框
+
+保存/删除按钮
+
+3.3 历史记录页
+按月份分组展示
+
+每条显示：日期范围 + 流量图标 + 情绪表情
+
+左滑删除或长按编辑
+
+搜索/筛选功能（可选）
+
+3.4 图表页
+近6个月周期长度折线图
+
+近6个月经期持续天数柱状图
+
+平均线标注
+
+3.5 设置页
+平均周期天数（默认28，可手动调整）
+
+平均经期天数（默认5，可手动调整）
+
+排卵期提醒开关
+
+服药提醒开关 + 时间设置
+
+密码锁开关
+
+数据导出按钮
+
+数据清除按钮（二次确认）
+
+3.6 密码锁页
+手势密码设置
+
+支持调用微信生物认证（指纹/面容）
+
+输错次数限制
+
+3.7 分享卡片页
+生成加密卡片（不显示具体数据，仅显示阶段提示）
+
+设置失效时间（6h/24h/永久）
+
+发送给微信好友
+
+四、数据存储方案
+4.1 存储键名规范
+键名	内容	类型
+cycle_data	所有经期记录数组	Array
+cycle_settings	用户设置	Object
+cycle_lock	密码锁相关	Object
+cycle_reminders	提醒设置	Object
+4.2 数据结构定义
+cycle_data（经期记录数组）
+
+javascript
+[
+  {
+    "id": "uuid-string",           // 唯一标识
+    "start": "2026-05-01",         // 经期开始日期 YYYY-MM-DD
+    "end": "2026-05-05",           // 经期结束日期 YYYY-MM-DD
+    "flow": 2,                     // 流量：0=点滴 1=少量 2=中量 3=大量
+    "pain": 1,                     // 痛经：0=无 1=轻微 2=明显 3=剧烈
+    "mood": 3,                     // 情绪：0=开心 1=平静 2=低落 3=烦躁
+    "note": "今天喝了红糖水",       // 备注文字
+    "createdAt": "2026-05-01T08:30:00",  // 创建时间
+    "updatedAt": "2026-05-01T20:15:00"   // 最后更新时间
+  }
+]
+cycle_settings（用户设置）
+
+javascript
+{
+  "customCycleLength": 28,           // 自定义周期长度（0=自动计算）
+  "customPeriodLength": 5,           // 自定义经期长度（0=自动计算）
+  "ovulationReminder": false,        // 排卵期提醒
+  "pillReminder": {
+    "enabled": false,
+    "time": "21:00"                  // 提醒时间
+  },
+  "lockEnabled": false,              // 密码锁
+  "lockPassword": "",                // 加密存储的密码哈希
+  "lastExportDate": null             // 上次导出时间
+}
+4.3 本地存储封装示例
+javascript
+// utils/storage.js
+const STORAGE_KEYS = {
+  DATA: 'cycle_data',
+  SETTINGS: 'cycle_settings',
+  LOCK: 'cycle_lock',
+  REMINDERS: 'cycle_reminders'
+}
+
+// 读取数据
+function getData() {
+  try {
+    return wx.getStorageSync(STORAGE_KEYS.DATA) || []
+  } catch (e) {
+    console.error('读取数据失败', e)
+    return []
+  }
+}
+
+// 保存数据
+function saveData(data) {
+  try {
+    wx.setStorageSync(STORAGE_KEYS.DATA, data)
+    return true
+  } catch (e) {
+    console.error('保存数据失败', e)
+    return false
+  }
+}
+
+// 读取设置
+function getSettings() {
+  try {
+    const defaults = {
+      customCycleLength: 0,
+      customPeriodLength: 0,
+      ovulationReminder: false,
+      pillReminder: { enabled: false, time: '21:00' },
+      lockEnabled: false,
+      lockPassword: '',
+      lastExportDate: null
+    }
+    const saved = wx.getStorageSync(STORAGE_KEYS.SETTINGS) || {}
+    return { ...defaults, ...saved }
+  } catch (e) {
+    return defaults
+  }
+}
+
+// 保存设置
+function saveSettings(settings) {
+  try {
+    wx.setStorageSync(STORAGE_KEYS.SETTINGS, settings)
+    return true
+  } catch (e) {
+    return false
+  }
+}
+
+module.exports = { getData, saveData, getSettings, saveSettings }
+五、核心算法引擎
+5.1 算法概述
+全部计算在小程序前端完成，不依赖任何后端服务。基于用户历史经期记录，用统计均值法预测未来周期。
+
+5.2 完整代码
+创建文件 utils/cycle-engine.js，代码如下：
+
+javascript
+/**
+ * 经期预测引擎 v1.2
+ * 纯前端计算，不依赖服务端
+ * 基于均值周期算法 + 固定黄体期（14天）模型
+ */
+
+// ==================== 工具函数 ====================
+
+/** 日期字符串转Date对象（处理小程序兼容性） */
+function parseDate(dateStr) {
+  const parts = dateStr.split('-')
+  return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]))
+}
+
+/** Date对象转YYYY-MM-DD字符串 */
+function formatDate(date) {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+/** 计算两个日期相差的天数 */
+function daysBetween(date1, date2) {
+  const d1 = typeof date1 === 'string' ? parseDate(date1) : date1
+  const d2 = typeof date2 === 'string' ? parseDate(date2) : date2
+  return Math.round((d2 - d1) / (1000 * 60 * 60 * 24))
+}
+
+// ==================== 核心计算 ====================
+
+/**
+ * 获取所有周期长度数组
+ * 周期长度 = 相邻两次经期开始日的间隔天数
+ */
+function getCycleLengths(periods) {
+  if (!periods || periods.length < 2) return []
+  const cycles = []
+  for (let i = 1; i < periods.length; i++) {
+    const diff = daysBetween(periods[i - 1].start, periods[i].start)
+    cycles.push(diff)
+  }
+  return cycles
+}
+
+/**
+ * 计算平均周期长度
+ * 过滤掉<21天或>35天的异常值后取平均
+ */
+function getAverageCycle(periods, customLength = 0) {
+  // 如果用户手动设置了周期长度，优先使用
+  if (customLength && customLength >= 21 && customLength <= 35) {
+    return customLength
+  }
+  
+  const cycles = getCycleLengths(periods)
+  if (cycles.length === 0) return 28  // 新用户默认28天
+  if (cycles.length === 1) return cycles[0]
+  
+  // 过滤生理范围外的异常值
+  const validCycles = cycles.filter(d => d >= 21 && d <= 35)
+  if (validCycles.length === 0) return 28
+  
+  const sum = validCycles.reduce((a, b) => a + b, 0)
+  return Math.round(sum / validCycles.length)
+}
+
+/**
+ * 计算平均经期持续天数
+ */
+function getAveragePeriodLength(periods, customLength = 0) {
+  if (customLength && customLength >= 1 && customLength <= 10) {
+    return customLength
+  }
+  
+  if (!periods || periods.length === 0) return 5
+  
+  const lengths = periods.map(p => daysBetween(p.start, p.end) + 1)
+  const sum = lengths.reduce((a, b) => a + b, 0)
+  return Math.round(sum / lengths.length)
+}
+
+/**
+ * 预测下一次经期
+ * 返回：{ start, end, cycleLength, periodLength }
+ */
+function predictNextPeriod(periods, customCycle = 0, customPeriod = 0) {
+  if (!periods || periods.length === 0) return null
+  
+  const avgCycle = getAverageCycle(periods, customCycle)
+  const avgLength = getAveragePeriodLength(periods, customPeriod)
+  const lastPeriod = periods[periods.length - 1]
+  const lastStart = parseDate(lastPeriod.start)
+  
+  // 预测下次开始日
+  const nextStart = new Date(lastStart)
+  nextStart.setDate(nextStart.getDate() + avgCycle)
+  
+  // 预测下次结束日
+  const nextEnd = new Date(nextStart)
+  nextEnd.setDate(nextEnd.getDate() + avgLength - 1)
+  
+  return {
+    start: formatDate(nextStart),
+    end: formatDate(nextEnd),
+    cycleLength: avgCycle,
+    periodLength: avgLength
+  }
+}
+
+/**
+ * 计算排卵日与可孕期
+ * 排卵日 = 下次经期开始日 - 14天
+ * 可孕期 = 排卵日前5天 + 排卵日后1天
+ */
+function calculateFertility(periods, customCycle = 0, customPeriod = 0) {
+  const prediction = predictNextPeriod(periods, customCycle, customPeriod)
+  if (!prediction) return null
+  
+  const nextStart = parseDate(prediction.start)
+  
+  // 排卵日
+  const ovulation = new Date(nextStart)
+  ovulation.setDate(ovulation.getDate() - 14)
+  
+  // 可孕期区间
+  const fertileStart = new Date(ovulation)
+  fertileStart.setDate(fertileStart.getDate() - 5)
+  const fertileEnd = new Date(ovulation)
+  fertileEnd.setDate(fertileEnd.getDate() + 1)
+  
+  return {
+    ovulation: formatDate(ovulation),
+    fertileWindow: {
+      start: formatDate(fertileStart),
+      end: formatDate(fertileEnd)
+    }
+  }
+}
+
+/**
+ * 获取当前日期所处的周期阶段
+ * 返回：{ phase, dayLabel }
+ * phase: 'period' | 'follicular' | 'ovulation' | 'luteal' | 'unknown'
+ */
+function getCurrentPhase(periods, customCycle = 0, customPeriod = 0, todayStr = null) {
+  const today = todayStr ? parseDate(todayStr) : new Date()
+  today.setHours(0, 0, 0, 0)
+  
+  if (!periods || periods.length === 0) {
+    return { phase: 'unknown', dayLabel: '暂无数据' }
+  }
+  
+  const prediction = predictNextPeriod(periods, customCycle, customPeriod)
+  const fertility = calculateFertility(periods, customCycle, customPeriod)
+  
+  if (!prediction || !fertility) {
+    return { phase: 'unknown', dayLabel: '数据不足' }
+  }
+  
+  const lastPeriod = periods[periods.length - 1]
+  const periodStart = parseDate(lastPeriod.start)
+  const periodEnd = parseDate(lastPeriod.end)
+  const fertileStart = parseDate(fertility.fertileWindow.start)
+  const fertileEnd = parseDate(fertility.fertileWindow.end)
+  const nextStart = parseDate(prediction.start)
+  
+  // 1. 经期中
+  if (today >= periodStart && today <= periodEnd) {
+    const dayNum = daysBetween(periodStart, today) + 1
+    return { phase: 'period', dayLabel: `经期第${dayNum}天` }
+  }
+  
+  // 2. 可孕期（排卵期）
+  if (today >= fertileStart && today <= fertileEnd) {
+    return { phase: 'ovulation', dayLabel: '排卵期' }
+  }
+  
+  // 3. 经期结束到排卵期前 = 卵泡期
+  if (today > periodEnd && today < fertileStart) {
+    return { phase: 'follicular', dayLabel: '卵泡期' }
+  }
+  
+  // 4. 排卵期后到下次经期前 = 黄体期
+  if (today > fertileEnd && today < nextStart) {
+    return { phase: 'luteal', dayLabel: '黄体期' }
+  }
+  
+  return { phase: 'unknown', dayLabel: '' }
+}
+
+/**
+ * 生成日历标记数据
+ * 传入 periods + 年月，返回该月每天对应的标记类型
+ */
+function getCalendarMarks(periods, year, month, customCycle = 0, customPeriod = 0) {
+  const marks = {}
+  const prediction = predictNextPeriod(periods, customCycle, customPeriod)
+  const fertility = calculateFertility(periods, customCycle, customPeriod)
+  
+  // 标记已记录的经期日
+  periods.forEach(p => {
+    const start = parseDate(p.start)
+    const end = parseDate(p.end)
+    let current = new Date(start)
+    while (current <= end) {
+      const key = formatDate(current)
+      if (current.getFullYear() === year && current.getMonth() + 1 === month) {
+        marks[key] = 'period-recorded'
+      }
+      current.setDate(current.getDate() + 1)
+    }
+  })
+  
+  // 标记预测经期日
+  if (prediction) {
+    const pStart = parseDate(prediction.start)
+    const pEnd = parseDate(prediction.end)
+    let current = new Date(pStart)
+    while (current <= pEnd) {
+      const key = formatDate(current)
+      if (current.getFullYear() === year && current.getMonth() + 1 === month) {
+        marks[key] = marks[key] || 'period-predicted'
+      }
+      current.setDate(current.getDate() + 1)
+    }
+  }
+  
+  // 标记排卵日
+  if (fertility) {
+    const ovu = fertility.ovulation
+    const ovuDate = parseDate(ovu)
+    if (ovuDate.getFullYear() === year && ovuDate.getMonth() + 1 === month) {
+      marks[ovu] = marks[ovu] || 'ovulation-day'
+    }
+    
+    // 标记可孕期
+    const fs = parseDate(fertility.fertileWindow.start)
+    const fe = parseDate(fertility.fertileWindow.end)
+    let current = new Date(fs)
+    while (current <= fe) {
+      const key = formatDate(current)
+      if (current.getFullYear() === year && current.getMonth() + 1 === month) {
+        marks[key] = marks[key] || 'fertile-window'
+      }
+      current.setDate(current.getDate() + 1)
+    }
+  }
+  
+  return marks
+}
+
+/**
+ * 记录经期并自动修正预测偏差
+ */
+function recordPeriodStart(dateStr, periods) {
+  const prediction = predictNextPeriod(periods)
+  
+  if (prediction) {
+    const predictedStart = parseDate(prediction.start)
+    const actualStart = parseDate(dateStr)
+    const deviation = Math.abs(daysBetween(predictedStart, actualStart))
+    
+    if (deviation > 2 && periods.length > 1) {
+      console.log(`预测偏差${deviation}天，将在下次计算时自动修正`)
+    }
+  }
+  
+  // 添加新记录（仅开始日期，结束日期待用户后续更新）
+  const newRecord = {
+    id: generateUUID(),
+    start: dateStr,
+    end: dateStr,  // 初始值同开始日，用户后续可修改
+    flow: 0,
+    pain: 0,
+    mood: 1,
+    note: '',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  }
+  
+  return [...periods, newRecord]
+}
+
+/** 生成简单UUID */
+function generateUUID() {
+  return 'xxxx-xxxx-xxxx'.replace(/x/g, () => 
+    Math.floor(Math.random() * 16).toString(16)
+  )
+}
+
+// ==================== 导出 ====================
+
+module.exports = {
+  parseDate,
+  formatDate,
+  daysBetween,
+  getCycleLengths,
+  getAverageCycle,
+  getAveragePeriodLength,
+  predictNextPeriod,
+  calculateFertility,
+  getCurrentPhase,
+  getCalendarMarks,
+  recordPeriodStart,
+  generateUUID
+}
+5.3 算法使用示例
+javascript
+const engine = require('../../utils/cycle-engine.js')
+
+// 假设本地存储的数据
+const periods = [
+  { start: '2026-05-01', end: '2026-05-05' },
+  { start: '2026-05-29', end: '2026-06-02' },
+]
+
+// 预测下次经期
+const next = engine.predictNextPeriod(periods)
+console.log(next)
+// { start: '2026-06-26', end: '2026-06-30', cycleLength: 28, periodLength: 5 }
+
+// 获取当前阶段
+const phase = engine.getCurrentPhase(periods)
+console.log(phase)
+// { phase: 'luteal', dayLabel: '黄体期' }
+
+// 生成6月日历标记
+const marks = engine.getCalendarMarks(periods, 2026, 6)
+console.log(marks)
+// { '2026-06-25': 'period-predicted', '2026-06-26': 'period-predicted', ... }
+六、UI/UX设计规范
+6.1 色彩系统
+用途	色值	说明
+经期标记	#E74C3C	红色，醒目但不刺眼
+排卵日	#3498DB	蓝色
+可孕期	rgba(52,152,219,0.15)	浅蓝半透明
+预测经期	#F1948A	浅红色
+主背景	#FFFFFF	白色
+次背景	#F8F9FA	浅灰
+主文字	#2C3E50	深灰蓝
+次文字	#95A5A6	灰色
+6.2 交互原则
+一步操作：标记经期不超过2次点击
+
+零等待：所有操作本地完成，无网络请求
+
+明确反馈：每次操作有触觉反馈（wx.vibrateShort）
+
+容错设计：所有删除操作需二次确认
+
+6.3 日历组件要求
+支持月历/周历切换
+
+月份切换支持左右滑动
+
+点击"今天"按钮快速回到当前月份
+
+长按日期弹出快速记录菜单
+
+日历格子需足够大（至少40x40rpx），方便点击
+
+七、隐私与安全设计
+7.1 数据本地化
+所有经期数据仅存储在用户手机本地（wx.setStorageSync）
+
+不经过任何服务端中转
+
+不与微信账号关联
+
+7.2 通知隐私
+服务通知文案不包含"月经""排卵"等敏感词
+
+经期提醒文案示例："明日注意休息，多喝热水☕"
+
+排卵期提醒文案示例："近期身体可能有变化，留意情绪"
+
+服药提醒文案示例："到时间啦⏰"
+
+7.3 密码锁
+支持4位数字密码或手势密码
+
+支持微信生物认证（wx.startSoterAuthentication）
+
+连续输错5次锁定30秒
+
+密码本地加密存储
+
+7.4 分享安全
+分享卡片仅显示周期阶段提示，不显示具体日期
+
+卡片可设置失效时间
+
+不暴露用户身份信息
+
+7.5 免责声明（必须展示）
+在设置页底部，灰色小字展示：
+
+本小程序提供的经期、排卵期预测基于统计模型计算，仅供生活参考，不可作为避孕或备孕的医学依据。如长期周期不规律，请咨询专业医生。
+
+八、使用说明
+8.1 快速开始
+第一步：记录第一次经期
+
+打开小程序，看到当月日历
+
+点击经期开始的日期
+
+在弹出菜单中选择"经期开始"
+
+点击经期结束的日期，选择"经期结束"
+
+可选：记录当天流量、痛经程度、情绪
+
+第二步：查看预测
+
+日历上红色空心圆标记的日期为预测经期
+
+蓝色圆点标记排卵日
+
+浅蓝色区域为可孕期
+
+第三步：开启提醒
+
+进入"设置" → 开启"经期提醒"
+
+系统会在经期前一天通过微信服务通知提醒你
+
+8.2 功能说明
+日历标记说明
+
+标记	含义
+🔴 红色实心圆	已记录的经期日
+⭕ 红色空心圆	预测的经期日
+🔵 蓝色实心圆	预测排卵日
+🟦 浅蓝底色	可孕期区间
+⚪ 灰色圆圈	今天
+周期阶段说明
+
+经期：月经来潮的日子，日历红色标记
+
+卵泡期：经期结束后到排卵前，精力逐渐恢复
+
+排卵期：受孕概率高的日子，日历蓝色标记
+
+黄体期：排卵后到下次经期前，可能出现经前综合征
+
+如何提高预测准确度
+
+记录至少3次经期后，预测会越来越准
+
+每次按时记录经期开始和结束日期
+
+如果周期变化较大，可以在设置中手动输入典型周期天数
+
+8.3 数据管理
+导出数据
+
+进入"设置" → "导出数据"
+
+选择导出格式（CSV）
+
+文件将保存到手机或发送到您的邮箱
+
+清除数据
+
+进入"设置" → "清除所有数据"
+
+输入确认文字
+
+数据将被永久删除，不可恢复
+
+8.4 隐私保护
+您的所有数据只存储在手机本地，不会上传到任何服务器
+
+删除小程序后，所有数据将被清除
+
+建议定期导出数据备份
+
+分享给伴侣/闺蜜的卡片仅显示周期阶段提示，不显示具体日期
+
+8.5 常见问题
+Q：预测不准怎么办？
+A：记录至少3次完整经期后，算法会根据您的实际周期自动调整。您也可以在设置中手动设置自己的平均周期天数。
+
+Q：可以用于避孕吗？
+A：不可以。排卵期预测仅为估算，实际排卵日受多种因素影响可能偏差，不可作为避孕依据。
+
+Q：换手机了数据怎么迁移？
+A：先在旧手机导出数据，再在新手机导入。目前不支持云端同步。
+
+Q：忘记密码怎么办？
+A：密码锁为本地验证，忘记只能删除小程序重装（数据将丢失）。请务必记住密码或使用指纹解锁。
+
+九、开发规范
+9.1 技术栈
+框架：微信小程序原生框架
+
+语言：JavaScript（ES6+）
+
+日历组件：可参考开源组件 wx-calendar 或自行开发
+
+图表组件：wx-charts（轻量）
+
+样式：WXSS，建议使用rpx单位
+
+9.2 目录结构
+text
+miniprogram/
+├── pages/
+│   ├── index/              # 首页日历
+│   │   ├── index.js
+│   │   ├── index.json
+│   │   ├── index.wxml
+│   │   └── index.wxss
+│   ├── history/            # 历史记录
+│   ├── chart/              # 周期图表
+│   ├── settings/           # 设置
+│   ├── lock/               # 密码锁
+│   └── share/              # 分享卡片
+├── utils/
+│   ├── cycle-engine.js     # 核心算法引擎 ★
+│   ├── storage.js          # 本地存储封装 ★
+│   └── reminder.js         # 提醒管理
+├── components/
+│   ├── calendar/           # 日历组件
+│   ├── record-panel/       # 记录弹窗组件
+│   └── phase-card/         # 阶段卡片组件
+├── app.js
+├── app.json
+└── app.wxss
+9.3 开发注意事项
+日期处理：避免使用new Date('2026-05-01')在iOS上的兼容问题，使用new Date(year, month-1, day)方式
+
+本地存储容量：单个key数据不超过1MB，经期记录数据量很小，不会有问题
+
+服务通知：需申请模板消息权限，使用类目为"工具-信息查询"
+
+审核注意：小程序类目建议选"工具-健康管理"或"工具-信息查询"，避免涉及医疗诊断描述
+
+性能：日历页面的标记计算可在onLoad时一次性完成，避免频繁setData
+
+9.4 小程序配置（app.json示例）
+json
+{
+  "pages": [
+    "pages/index/index",
+    "pages/history/history",
+    "pages/chart/chart",
+    "pages/settings/settings",
+    "pages/lock/lock",
+    "pages/share/share"
+  ],
+  "window": {
+    "navigationBarTitleText": "姨妈助手",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8F9FA"
+  },
+  "permission": {
+    "scope.subscribeMessage": {
+      "desc": "用于发送经期提醒通知"
+    }
+  }
+}
+附录：开发优先级与工期估算
+阶段	内容	预估工期
+MVP	日历标记、基础记录、周期预测、本地存储、经期提醒	10个工作日
+v1.1	排卵期计算、周期阶段、简单图表、数据导出、密码锁	7个工作日
+v1.2	情绪时间线、备注功能、服药提醒、分享卡片	8个工作日
+合计		25个工作日
+文档结束
+
+此文档可作为智能体开发的完整输入。如开发过程中对算法逻辑、数据结构、交互细节有任何疑问，可随时追问。

@@ -1,0 +1,7 @@
+<view class="phase-card {{phase}}">
+  <view class="phase-content">
+    <text class="phase-label">{{dayLabel}}</text>
+    <text wx:if="{{daysToNext > 0}}" class="phase-sub">距下次经期约 {{daysToNext}} 天</text>
+    <text wx:else class="phase-sub">先轻松记录，慢慢就更准了</text>
+  </view>
+</view>

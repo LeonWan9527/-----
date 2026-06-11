@@ -1,0 +1,114 @@
+<view class="container">
+  <view class="header">
+    <view class="header-bg">
+      <view class="header-content">
+        <text class="title">好吃还想去</text>
+        <text class="subtitle">收藏美味，记录每一次心动</text>
+      </view>
+      <view class="header-stats">
+        <view class="stat-item">
+          <text class="stat-number">{{stores.length}}</text>
+          <text class="stat-label">已收藏</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="search-bar animate-fade-in">
+    <view class="search-input-wrapper">
+      <text class="search-icon"> </text>
+      <input class="search-input" value="{{searchKey}}" bindinput="onSearchInput" placeholder="搜索门店名称或地址" />
+      <view class="search-clear" wx:if="{{searchKey}}" bindtap="clearSearch">
+        <text>×</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="toolbar animate-fade-in" style="animation-delay: 0.05s">
+    <view class="sort-btn {{sortByDistance ? 'active' : ''}}" bindtap="toggleSortByDistance">
+      <text class="sort-icon"> </text>
+      <text>按距离排序</text>
+    </view>
+  </view>
+
+  <view class="category-filter animate-fade-in" style="animation-delay: 0.1s">
+    <scroll-view scroll-x class="filter-scroll">
+      <view class="filter-list">
+        <view class="filter-item {{currentCategory === item ? 'active' : ''}}" wx:for="{{categories}}" wx:key="*this" bindtap="filterByCategory" data-category="{{item}}">
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="store-list">
+    <view class="store-item animate-fade-in" wx:for="{{filteredStores}}" wx:key="_id" style="animation-delay: {{(index + 2) * 0.05}}s">
+      <view class="swipe-wrapper">
+        <view class="action-btns">
+          <view class="action-btn edit-btn" catchtap="editStore" data-id="{{item._id}}">
+            <text>编辑</text>
+          </view>
+          <view class="action-btn delete-btn" catchtap="deleteStore" data-id="{{item._id}}">
+            <text>删除</text>
+          </view>
+        </view>
+        <view class="store-card {{item.isSwiped ? 'swiped' : ''}}" 
+              bindtouchstart="onTouchStart" 
+              bindtouchmove="onTouchMove" 
+              bindtouchend="onTouchEnd" 
+              data-index="{{index}}" 
+              data-id="{{item._id}}"
+              catchtap="onCardTap"
+              data-cardindex="{{index}}">
+          <view class="store-main" catchtap="goToDetail" data-id="{{item._id}}">
+            <image class="store-img" src="{{item.image || '/images/default-store.png'}}" mode="aspectFill"></image>
+            <view class="store-info">
+              <view class="store-name-row">
+                <text class="store-name">{{item.name}}</text>
+                <view class="navigate-btn" catchtap="navigateToStore" data-id="{{item._id}}" data-latitude="{{item.latitude}}" data-longitude="{{item.longitude}}">
+                  <text>📍</text>
+                </view>
+              </view>
+              <view class="store-meta">
+                <view class="category-tag" wx:if="{{item.category}}">
+                  <text>{{item.category}}</text>
+                </view>
+                <view class="rating" wx:if="{{item.rating}}">
+                  <text wx:for="{{item.rating}}" wx:key="*this" wx:for-item="star">⭐</text>
+                </view>
+                <view class="distance-tag" wx:if="{{item.distance !== undefined && item.distance !== Infinity}}">
+                  <text class="distance-icon"> </text>
+                  <text>{{item.distanceText}}</text>
+                </view>
+              </view>
+              <view class="store-address" wx:if="{{item.address}}">
+                <text>📍</text>
+                <text class="address-text">{{item.address}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="share-btn" catchtap="onShareTap" data-id="{{item._id}}">
+            <button class="share-button" open-type="share" data-id="{{item._id}}">
+              <text> </text>
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{filteredStores.length === 0 && !loading}}">
+    <text class="empty-icon"> </text>
+    <text class="empty-text">{{searchKey ? '未找到相关门店' : '还没有收藏门店'}}</text>
+    <text class="empty-hint">{{searchKey ? '换个关键词试试' : '点击下方按钮添加'}}</text>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <view class="fab-button animate-bounce" bindtap="addStore">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

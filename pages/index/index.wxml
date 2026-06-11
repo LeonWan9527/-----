@@ -1,0 +1,156 @@
+<view class="container">
+  <view class="header animate-fade-in">
+    <view class="greeting">
+      <text class="greeting-text">{{greeting}}</text>
+      <text class="greeting-emoji">{{greetingEmoji}}</text>
+    </view>
+    <text class="subtitle">家庭小助手，让生活更美好</text>
+  </view>
+
+  <view class="modules">
+    <view class="module-card cafeteria animate-fade-in" style="animation-delay: 0.1s" bindtap="goToCafeteria">
+      <view class="module-bg">
+        <view class="module-content">
+          <view class="module-icon-wrapper">
+            <text class="module-icon"> </text>
+          </view>
+          <view class="module-info">
+            <text class="module-title">家庭食堂</text>
+            <text class="module-desc">温馨点餐，美味共享</text>
+          </view>
+          <view class="module-arrow">
+            <text>›</text>
+          </view>
+        </view>
+        <view class="module-features">
+          <view class="feature-tag">
+            <text> </text>
+            <text>点餐</text>
+          </view>
+          <view class="feature-tag">
+            <text> </text>
+            <text>订单</text>
+          </view>
+          <view class="feature-tag">
+            <text>⚙️</text>
+            <text>管理</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="module-card favorites animate-fade-in" style="animation-delay: 0.2s" bindtap="goToFavorites">
+      <view class="module-bg">
+        <view class="module-content">
+          <view class="module-icon-wrapper">
+            <text class="module-icon"> </text>
+          </view>
+          <view class="module-info">
+            <text class="module-title">好吃还想去</text>
+            <text class="module-desc">收藏美食，记录回忆</text>
+          </view>
+          <view class="module-arrow">
+            <text>›</text>
+          </view>
+        </view>
+        <view class="module-features">
+          <view class="feature-tag">
+            <text> </text>
+            <text>新增</text>
+          </view>
+          <view class="feature-tag">
+            <text> </text>
+            <text>收藏</text>
+          </view>
+          <view class="feature-tag">
+            <text> </text>
+            <text>导航</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="module-card family animate-fade-in" style="animation-delay: 0.3s" bindtap="goToFamily">
+      <view class="module-bg">
+        <view class="module-content">
+          <view class="module-icon-wrapper">
+            <text class="module-icon"> </text>
+          </view>
+          <view class="module-info">
+            <text class="module-title">家庭空间</text>
+            <text class="module-desc">共享收藏，温馨家庭</text>
+          </view>
+          <view class="module-arrow">
+            <text>›</text>
+          </view>
+        </view>
+        <view class="module-features">
+          <view class="feature-tag">
+            <text>✉️</text>
+            <text>邀请</text>
+          </view>
+          <view class="feature-tag">
+            <text> </text>
+            <text>成员</text>
+          </view>
+          <view class="feature-tag">
+            <text> </text>
+            <text>空间</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="module-card menstrual animate-fade-in" style="animation-delay: 0.4s" bindtap="goToMenstrual">
+      <view class="module-bg">
+        <view class="module-content">
+          <view class="module-icon-wrapper">
+            <text class="module-icon"> </text>
+          </view>
+          <view class="module-info">
+            <text class="module-title">宝宝不难受</text>
+            <text class="module-desc">经期记录，贴心陪伴</text>
+          </view>
+          <view class="module-arrow">
+            <text>›</text>
+          </view>
+        </view>
+        <view class="module-features">
+          <view class="feature-tag">
+            <text> </text>
+            <text>记录</text>
+          </view>
+          <view class="feature-tag">
+            <text> </text>
+            <text>预测</text>
+          </view>
+          <view class="feature-tag">
+            <text> </text>
+            <text>日历</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="module-card coming-soon animate-fade-in" style="animation-delay: 0.5s">
+      <view class="module-bg">
+        <view class="module-content">
+          <view class="module-icon-wrapper">
+            <text class="module-icon">✨</text>
+          </view>
+          <view class="module-info">
+            <text class="module-title">更多功能</text>
+            <text class="module-desc">敬请期待...</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer animate-fade-in" style="animation-delay: 0.5s">
+    <view class="footer-content">
+      <text class="footer-icon">❤️</text>
+      <text class="footer-text">用心记录，爱在每一天</text>
+    </view>
+  </view>
+</view>

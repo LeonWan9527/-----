@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="header">
+    <view class="header-bg">
+      <view class="header-content">
+        <text class="title">家庭食堂</text>
+        <text class="subtitle">温馨点餐，美味共享</text>
+      </view>
+      <view class="header-icon">
+        <text class="icon"> </text>
+      </view>
+    </view>
+  </view>
+
+  <view class="modules">
+    <view class="module-card animate-fade-in" style="animation-delay: 0.1s" bindtap="goToMenu">
+      <view class="module-icon-wrapper">
+        <text class="module-icon"> </text>
+      </view>
+      <view class="module-info">
+        <text class="module-title">点餐</text>
+        <text class="module-desc">选择美味菜品</text>
+      </view>
+      <text class="module-arrow">›</text>
+    </view>
+
+    <view class="module-card animate-fade-in" style="animation-delay: 0.2s" bindtap="goToOrders">
+      <view class="module-icon-wrapper">
+        <text class="module-icon"> </text>
+      </view>
+      <view class="module-info">
+        <text class="module-title">历史订单</text>
+        <text class="module-desc">查看过往记录</text>
+      </view>
+      <text class="module-arrow">›</text>
+    </view>
+
+    <view class="module-card animate-fade-in" style="animation-delay: 0.3s" bindtap="goToDishManage">
+      <view class="module-icon-wrapper">
+        <text class="module-icon">⚙️</text>
+      </view>
+      <view class="module-info">
+        <text class="module-title">菜品管理</text>
+        <text class="module-desc">添加编辑菜品</text>
+      </view>
+      <text class="module-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="footer animate-fade-in" style="animation-delay: 0.4s">
+    <text class="footer-text">用心烹饪，爱在每一餐 ❤️</text>
+  </view>
+</view>

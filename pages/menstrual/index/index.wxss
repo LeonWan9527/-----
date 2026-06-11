@@ -1,0 +1,24 @@
+.container {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: linear-gradient(180deg, #fff5f5 0%, #ffeaea 100%);
+}
+
+.actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 20rpx;
+  background: #ffffff;
+  color: #333333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 107, 0.08);
+  font-size: 26rpx;
+}

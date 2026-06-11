@@ -1,0 +1,21 @@
+{
+  "appid": "wx6977f606bc3df8a3",
+  "compileType": "miniprogram",
+  "projectname": "family-cafeteria",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./miniprogram_npm"
+      }
+    ]
+  },
+  "cloudfunctionRoot": "cloudfunctions/",
+  "condition": {}
+}

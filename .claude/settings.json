@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\24406\\\\source\\\\repos\\\\新建文件夹\\\\ModuleScript\\\\宝宝不难受\" -Recurse -Force | ForEach-Object { \"$\\($_.FullName\\) \\($\\($_.Length\\) bytes\\)\" })",
+      "PowerShell(Get-ChildItem \"components\" -Recurse -File | ForEach-Object { \"$\\($_.FullName\\) \\($\\($_.Length\\) bytes\\)\" }; Get-ChildItem \"utils\" -Recurse -File | ForEach-Object { \"$\\($_.FullName\\) \\($\\($_.Length\\) bytes\\)\" })"
+    ]
+  }
+}

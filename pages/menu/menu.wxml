@@ -1,0 +1,85 @@
+<view class="container">
+  <view class="main">
+    <view class="category-list">
+      <view class="category-item {{currentCategory === item ? 'active' : ''}}" 
+            wx:for="{{categories}}" wx:key="*this"
+            bindtap="switchCategory" data-category="{{item}}">
+        <text class="category-text">{{item}}</text>
+        <view class="category-indicator" wx:if="{{currentCategory === item}}"></view>
+      </view>
+    </view>
+
+    <view class="dish-list">
+      <view class="dish-item animate-fade-in" wx:for="{{filteredDishes}}" wx:key="_id" style="animation-delay: {{index * 0.05}}s">
+        <view class="dish-card" bindtap="goToDetail" data-id="{{item._id}}">
+          <image class="dish-img" src="{{item.image || '/images/default.png'}}" mode="aspectFill"></image>
+          <view class="dish-info">
+            <text class="dish-name">{{item.name}}</text>
+            <text class="dish-price" wx:if="{{item.price > 0}}">¥{{item.price}}</text>
+            <text class="dish-price free" wx:elif="{{item.price === 0}}">免费</text>
+            <text class="dish-price" wx:else>¥0</text>
+            <text class="dish-count" wx:if="{{item.count > 0}}">已点{{item.count}}份</text>
+          </view>
+        </view>
+        <view class="dish-action">
+          <view class="btn-minus {{item.count > 0 ? 'active' : ''}}" bindtap="minusDish" data-id="{{item._id}}" wx:if="{{item.count > 0}}">
+            <text>-</text>
+          </view>
+          <view class="count-badge" wx:if="{{item.count > 0}}">
+            <text>{{item.count}}</text>
+          </view>
+          <view class="btn-plus" bindtap="addDish" data-id="{{item._id}}">
+            <text>+</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="empty-state" wx:if="{{filteredDishes.length === 0}}">
+        <text class="empty-icon"> </text>
+        <text class="empty-text">该分类暂无菜品</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="cart-bar animate-slide-up" wx:if="{{totalCount > 0}}">
+    <view class="cart-info">
+      <view class="cart-icon-wrapper">
+        <text class="cart-icon"> </text>
+        <view class="cart-badge">
+          <text>{{totalCount}}</text>
+        </view>
+      </view>
+      <view class="cart-price-info">
+        <text class="cart-total-label">合计</text>
+        <text class="cart-price">¥{{totalPrice}}</text>
+      </view>
+    </view>
+    <view class="btn-order" bindtap="submitOrder">
+      <text>去下单</text>
+    </view>
+  </view>
+
+  <view class="remark-modal" wx:if="{{showRemarkModal}}">
+    <view class="remark-overlay" bindtap="closeRemarkModal"></view>
+    <view class="remark-content animate-slide-up">
+      <view class="remark-header">
+        <text class="remark-title">订单备注</text>
+        <view class="remark-close" bindtap="closeRemarkModal">
+          <text>×</text>
+        </view>
+      </view>
+      <view class="remark-body">
+        <textarea class="remark-input" value="{{remark}}" bindinput="onRemarkInput" placeholder="请输入备注，如：少辣、多放葱..." maxlength="50"></textarea>
+        <text class="remark-hint">可留空，直接跳过</text>
+      </view>
+      <view class="remark-footer">
+        <view class="remark-btn cancel" bindtap="closeRemarkModal">
+          <text>跳过</text>
+        </view>
+        <view class="remark-btn confirm" bindtap="confirmRemark">
+          <text>确认下单</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

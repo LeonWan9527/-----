@@ -1,0 +1,17 @@
+<view class="container">
+  <view wx:if="{{records.length === 0}}" class="empty">
+    <text class="empty-title">还没有记录</text>
+    <text class="empty-desc">在日历里点一天开始记录吧</text>
+  </view>
+
+  <view wx:else class="list">
+    <view class="item" wx:for="{{records}}" wx:key="id">
+      <view class="item-main">
+        <text class="item-date">{{item.rangeLabel}}</text>
+        <text class="item-note">{{item.note}}</text>
+      </view>
+      <text class="item-meta">{{item.lengthLabel}}</text>
+      <text class="item-meta">最高流量 {{item.flowLabel}} · 最强痛经 {{item.painLabel}} · 最近情绪 {{item.moodLabel}}</text>
+    </view>
+  </view>
+</view>

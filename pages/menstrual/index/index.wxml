@@ -1,0 +1,31 @@
+<view class="container">
+  <phase-card
+    phase="{{phase}}"
+    day-label="{{dayLabel}}"
+    days-to-next="{{daysToNext}}"
+  />
+
+  <calendar
+    year="{{year}}"
+    month="{{month}}"
+    marks="{{marks}}"
+    bind:dayclick="onDayClick"
+    bind:monthchange="onMonthChange"
+  />
+
+  <record-panel
+    visible="{{showRecord}}"
+    date="{{selectedDate}}"
+    record="{{currentRecord}}"
+    session="{{currentSession}}"
+    bind:save="onRecordSave"
+    bind:delete="onRecordDelete"
+    bind:close="closeRecord"
+  />
+
+  <view class="actions">
+    <view class="action-btn" bindtap="goToHistory">历史记录</view>
+    <view class="action-btn" bindtap="goToChart">周期趋势</view>
+    <view class="action-btn" bindtap="goToSettings">设置</view>
+  </view>
+</view>

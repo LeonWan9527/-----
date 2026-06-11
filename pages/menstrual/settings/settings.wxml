@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="card">
+    <text class="card-title">周期设置</text>
+
+    <view class="setting-row">
+      <text class="label">典型周期天数</text>
+      <input class="number-input" type="number" value="{{customCycleLength}}" bindinput="onCycleInput" />
+    </view>
+
+    <view class="setting-row">
+      <text class="label">典型经期天数</text>
+      <input class="number-input" type="number" value="{{customPeriodLength}}" bindinput="onPeriodInput" />
+    </view>
+
+    <view class="save-btn" bindtap="saveNumbers">保存数字设置</view>
+  </view>
+
+  <view class="card">
+    <text class="card-title">提醒偏好</text>
+    <view class="setting-row">
+      <text class="label">经期提醒</text>
+      <switch checked="{{periodReminder}}" bindchange="onReminderChange" color="#FF6B6B" />
+    </view>
+    <view class="setting-row">
+      <text class="label">排卵提醒</text>
+      <switch checked="{{ovulationReminder}}" bindchange="onOvulationChange" color="#5DADE2" />
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="card-title">安全</text>
+    <view class="setting-row" bindtap="goToLock">
+      <text class="label">密码锁</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="card-title">说明</text>
+    <text class="tip">宝宝不难受默认只保存在本地，先轻轻记录，再慢慢更懂自己。</text>
+  </view>
+
+  <view class="danger-btn" bindtap="clearData">清除本模块所有记录</view>
+</view>

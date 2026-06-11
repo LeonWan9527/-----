@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="header">
+    <text class="title">历史订单</text>
+    <text class="subtitle">温馨回忆，美味记录</text>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <view class="empty-state" wx:elif="{{orders.length === 0}}">
+    <text class="empty-icon"> </text>
+    <text class="empty-text">暂无订单记录</text>
+    <text class="empty-hint">快去点餐吧~</text>
+  </view>
+
+  <view class="order-list" wx:else>
+    <view class="order-group animate-fade-in" wx:for="{{groupedOrders}}" wx:key="date" style="animation-delay: {{index * 0.1}}s">
+      <view class="date-header">
+        <text class="date-icon"> </text>
+        <text class="date-text">{{item.date}}</text>
+      </view>
+      
+      <view class="order-item card" wx:for="{{item.orders}}" wx:for-item="order" wx:key="_id">
+        <view class="order-header">
+          <view class="order-time-info">
+            <text class="order-time-icon"> </text>
+            <text class="order-time">{{order.time}}</text>
+          </view>
+          <view class="btn-delete" bindtap="deleteOrder" data-id="{{order._id}}">
+            <text class="delete-icon"> ️</text>
+            <text>删除</text>
+          </view>
+        </view>
+        
+        <view class="order-dishes">
+          <view class="dish-row" wx:for="{{order.dishes}}" wx:for-item="dish" wx:key="_id">
+            <text class="dish-name">{{dish.name}}</text>
+            <text class="dish-count">x{{dish.count}}</text>
+            <text class="dish-price">¥{{dish.count * dish.price}}</text>
+          </view>
+        </view>
+        
+        <view class="order-remark" wx:if="{{order.remark && order.remark !== '无'}}">
+          <text class="remark-label">备注：</text>
+          <text class="remark-content">{{order.remark}}</text>
+        </view>
+        
+        <view class="order-footer">
+          <view class="order-total-info">
+            <text class="total-label">合计</text>
+            <text class="total-price">¥{{order.totalPrice}}</text>
+          </view>
+          <view class="order-status">
+            <text class="status-text">已完成</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

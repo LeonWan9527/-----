@@ -1,0 +1,140 @@
+.calendar {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 107, 0.08);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.month-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff1f1;
+  color: #ff6b6b;
+  font-size: 40rpx;
+}
+
+.month-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333333;
+}
+
+.weekday-row,
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.weekday,
+.day-cell {
+  width: 14.2857%;
+  text-align: center;
+}
+
+.weekday {
+  font-size: 22rpx;
+  color: #999999;
+  margin-bottom: 18rpx;
+}
+
+.day-cell {
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8rpx;
+}
+
+.day-inner {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.day-inner.today {
+  background: #f5f5f5;
+}
+
+.day-inner.period-recorded {
+  background: rgba(255, 107, 107, 0.12);
+}
+
+.day-inner.period-predicted {
+  border: 2rpx solid #ff8e8e;
+}
+
+.day-text {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.mark {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 10rpx;
+}
+
+.mark.recorded {
+  background: #ff6b6b;
+}
+
+.mark.predicted {
+  border: 2rpx solid #ff8e8e;
+  background: transparent;
+}
+
+.flow-bars {
+  position: absolute;
+  bottom: 8rpx;
+  display: flex;
+  align-items: flex-end;
+  gap: 3rpx;
+}
+
+.flow-bar {
+  width: 6rpx;
+  border-radius: 999rpx;
+  background: #ff8e8e;
+}
+
+.flow-0 .flow-bar {
+  height: 6rpx;
+  background: #f5b7b1;
+}
+
+.flow-1 .flow-bar {
+  height: 8rpx;
+  background: #f1948a;
+}
+
+.flow-2 .flow-bar {
+  height: 10rpx;
+  background: #ec7063;
+}
+
+.flow-3 .flow-bar {
+  height: 12rpx;
+  background: #e74c3c;
+}
+
+.empty {
+  opacity: 0;
+}

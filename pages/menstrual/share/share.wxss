@@ -1,0 +1,54 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #fff5f5 0%, #ffeaea 100%);
+  padding: 48rpx;
+}
+
+.placeholder-card {
+  width: 100%;
+  max-width: 560rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 48rpx 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.placeholder-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.placeholder-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.placeholder-desc {
+  font-size: 26rpx;
+  color: #666;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 24rpx;
+}
+
+.placeholder-tag {
+  padding: 8rpx 24rpx;
+  background: rgba(78, 205, 196, 0.15);
+  color: #4ECDC4;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.placeholder-note {
+  font-size: 22rpx;
+  color: #999;
+}

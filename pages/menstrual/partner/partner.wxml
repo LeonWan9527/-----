@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="placeholder-card">
+    <view class="placeholder-icon">💑</view>
+    <text class="placeholder-title">伴侣通知</text>
+    <text class="placeholder-desc">邀请伴侣绑定后，可在经期前后自动通知对方</text>
+    <view class="placeholder-tag">即将上线</view>
+    <text class="placeholder-note">此功能会在后续版本中开放，敬请期待</text>
+  </view>
+</view>
