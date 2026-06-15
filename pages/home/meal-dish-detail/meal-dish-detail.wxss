@@ -1,0 +1,18 @@
+.container { min-height: 100vh; background: #FFF8F5; padding-bottom: 60rpx; }
+.loading-tip { text-align: center; padding: 120rpx 0; color: #999; }
+.hero { height: 360rpx; background: linear-gradient(135deg, #FF8E8E, #FF6B6B); }
+.hero-img { width: 100%; height: 100%; }
+.hero-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.hero-emoji { font-size: 96rpx; }
+.info-section { margin: 24rpx; background: #FFF; border-radius: 20rpx; overflow: hidden; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06); }
+.info-header { padding: 24rpx; border-bottom: 1rpx solid #F5F5F5; }
+.info-name { display: block; font-size: 36rpx; font-weight: 600; color: #333; }
+.info-cat { display: inline-block; margin-top: 8rpx; font-size: 24rpx; color: #FF6B6B; background: #FFF0F0; padding: 4rpx 14rpx; border-radius: 16rpx; }
+.info-row { display: flex; padding: 20rpx 24rpx; border-bottom: 1rpx solid #F5F5F5; }
+.info-row:last-child { border-bottom: none; }
+.info-label { width: 80rpx; font-size: 28rpx; color: #999; flex-shrink: 0; }
+.info-value { flex: 1; font-size: 28rpx; color: #333; }
+.actions { display: flex; gap: 16rpx; margin: 0 24rpx; }
+.btn-edit, .btn-delete { flex: 1; text-align: center; padding: 24rpx; border-radius: 20rpx; font-size: 28rpx; }
+.btn-edit { background: #FF6B6B; color: #FFF; }
+.btn-delete { background: #FFF; color: #FF6B6B; border: 2rpx solid #FF6B6B; }

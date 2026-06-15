@@ -1,6 +1,17 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/home/index/index",
+    "pages/home/members/members",
+    "pages/home/join/join",
+    "pages/home/store-list/store-list",
+    "pages/home/store-detail/store-detail",
+    "pages/home/store-edit/store-edit",
+    "pages/home/store-pick/store-pick",
+    "pages/home/store-share/store-share",
+    "pages/home/meal-menu/meal-menu",
+    "pages/home/meal-dish-edit/meal-dish-edit",
+    "pages/home/meal-dish-detail/meal-dish-detail",
     "pages/cafeteria/cafeteria",
     "pages/menu/menu",
     "pages/orders/orders",
@@ -14,7 +25,6 @@
     "pages/menstrual/history/history",
     "pages/menstrual/chart/chart",
     "pages/menstrual/settings/settings",
-    "pages/menstrual/lock/lock",
     "pages/menstrual/share/share",
     "pages/menstrual/partner/partner"
   ],

@@ -78,6 +78,15 @@
   opacity: 0.7;
 }
 
+.home-card .module-bg {
+  background: linear-gradient(135deg, #FF8C69 0%, #F5A67F 30%, #FF6B6B 70%, #FFD93D 100%);
+  padding: 40rpx;
+}
+
+.home-icon-bg {
+  background: rgba(255,255,255,0.3);
+}
+
 .module-content {
   display: flex;
   align-items: center;

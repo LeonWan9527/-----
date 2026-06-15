@@ -16,23 +16,53 @@
   </view>
 
   <view class="card">
-    <text class="card-title">提醒偏好</text>
+    <text class="card-title">经期提醒</text>
     <view class="setting-row">
-      <text class="label">经期提醒</text>
+      <text class="label">开启提醒</text>
       <switch checked="{{periodReminder}}" bindchange="onReminderChange" color="#FF6B6B" />
     </view>
+    <view wx:if="{{periodReminder}}" class="reminder-config">
+      <view class="setting-row">
+        <text class="label">提前天数</text>
+        <picker mode="selector" range="{{['当天', '提前1天', '提前3天', '提前7天']}}" value="{{reminderDaysIndex}}" bindchange="onDaysBeforeChange">
+          <text class="picker-value">{{reminderHint}} ›</text>
+        </picker>
+      </view>
+      <view class="setting-row">
+        <text class="label">提醒时间</text>
+        <picker mode="time" value="{{reminderTime}}" bindchange="onReminderTimeChange">
+          <text class="picker-value">{{reminderTime}} ›</text>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="card-title">排卵提醒</text>
     <view class="setting-row">
-      <text class="label">排卵提醒</text>
+      <text class="label">开启提醒</text>
       <switch checked="{{ovulationReminder}}" bindchange="onOvulationChange" color="#5DADE2" />
     </view>
   </view>
 
   <view class="card">
-    <text class="card-title">安全</text>
-    <view class="setting-row" bindtap="goToLock">
-      <text class="label">密码锁</text>
+    <text class="card-title">数据管理</text>
+    <view class="action-row">
+      <view class="action-btn secondary" bindtap="exportCSV">导出 CSV</view>
+      <view class="action-btn secondary" bindtap="exportJSON">导出 JSON</view>
+    </view>
+    <view class="action-row">
+      <view class="action-btn outline" bindtap="importData">从剪贴板导入</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="card-title">通知</text>
+    <view class="setting-row" bindtap="subscribeReminder">
+      <text class="label">订阅经期提醒</text>
       <text class="arrow">›</text>
     </view>
+    <text class="tip">订阅后可在经期前一天收到微信服务通知</text>
   </view>
 
   <view class="card">

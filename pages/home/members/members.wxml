@@ -1,0 +1,66 @@
+<view class="container">
+  <view class="loading-wrap" wx:if="{{loading}}"><text>加载中...</text></view>
+
+  <view class="content" wx:if="{{!loading}}">
+    <view class="status-card animate-fade-in">
+      <view class="status-header">
+        <text class="status-emoji">{{spaceStatus.isInFamily ? '👨‍👩‍👧' : '🏠'}}</text>
+        <text class="status-title">{{spaceStatus.isInFamily ? '家庭共享空间' : '个人空间'}}</text>
+      </view>
+      <view class="status-desc" wx:if="{{!spaceStatus.isInFamily}}"><text>邀请家人加入，共享美食收藏</text></view>
+      <view class="status-row">
+        <view class="status-item"><text class="status-label">门店</text><text class="status-value">{{spaceStatus.storeUsed}}/{{spaceStatus.storeQuota}}</text></view>
+        <view class="status-item"><text class="status-label">菜品</text><text class="status-value">{{spaceStatus.mealDishUsed}}/{{spaceStatus.mealDishQuota}}</text></view>
+        <view class="status-item"><text class="status-label">成员</text><text class="status-value">{{spaceStatus.memberCount}}人</text></view>
+      </view>
+      <view class="progress-bar"><view class="progress-fill" style="width: {{spaceStatus.storeUsed / spaceStatus.storeQuota * 100}}%"></view></view>
+    </view>
+
+    <view class="invite-section animate-fade-in" style="animation-delay: 0.1s">
+      <view class="section-title"><text class="section-icon">✉️</text><text>邀请家人</text></view>
+      <view class="invite-card">
+        <view class="invite-btn" bindtap="generateCode" wx:if="{{!showInviteCode}}">
+          <text class="invite-btn-text">生成邀请码</text>
+        </view>
+        <view class="code-display" wx:if="{{showInviteCode}}">
+          <text class="code-label">邀请码（24小时内有效）</text>
+          <view class="code-row">
+            <text class="code-text">{{inviteCode}}</text>
+            <view class="copy-btn" bindtap="copyCode"><text>复制</text></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="invite-section animate-fade-in" style="animation-delay: 0.15s">
+      <view class="section-title"><text class="section-icon">📥</text><text>加入家庭</text></view>
+      <view class="join-card">
+        <input class="join-input" placeholder="输入邀请码" value="{{inputCode}}" bindinput="onCodeInput" />
+        <view class="join-btn" bindtap="joinByCode"><text>加入</text></view>
+      </view>
+    </view>
+
+    <view class="section animate-fade-in" style="animation-delay: 0.2s" wx:if="{{members.length > 0}}">
+      <view class="section-title"><text class="section-icon">👤</text><text>家庭成员</text></view>
+      <view class="member-list">
+        <view class="member-item" wx:for="{{members}}" wx:key="openId">
+          <view class="member-avatar {{item.isOwner ? 'avatar-owner' : ''}}"><text>{{item.isOwner ? '👑' : '👤'}}</text></view>
+          <view class="member-info"><text class="member-name">{{item.name}}</text></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section animate-fade-in" style="animation-delay: 0.25s">
+      <view class="section-title"><text class="section-icon">📊</text><text>容量说明</text></view>
+      <view class="info-card">
+        <text class="info-text">基础容量：每人 30 条门店 + 30 道菜品</text>
+        <text class="info-text">每增加 1 位成员，各扩容 30 条</text>
+        <text class="info-text info-muted">更多扩容方式敬请期待</text>
+      </view>
+    </view>
+
+    <view class="exit-section animate-fade-in" style="animation-delay: 0.3s" wx:if="{{spaceStatus.isInFamily}}">
+      <view class="btn-exit" bindtap="exitFamily"><text>退出家庭空间</text></view>
+    </view>
+  </view>
+</view>

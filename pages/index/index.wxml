@@ -8,100 +8,29 @@
   </view>
 
   <view class="modules">
-    <view class="module-card cafeteria animate-fade-in" style="animation-delay: 0.1s" bindtap="goToCafeteria">
+    <view class="module-card home-card animate-fade-in" style="animation-delay: 0.1s" bindtap="goToHome">
       <view class="module-bg">
         <view class="module-content">
-          <view class="module-icon-wrapper">
-            <text class="module-icon"> </text>
+          <view class="module-icon-wrapper home-icon-bg">
+            <text class="module-icon">🏠</text>
           </view>
           <view class="module-info">
-            <text class="module-title">家庭食堂</text>
-            <text class="module-desc">温馨点餐，美味共享</text>
+            <text class="module-title">我们的小家</text>
+            <text class="module-desc">好吃好喝，一家人的美食日记</text>
           </view>
           <view class="module-arrow">
             <text>›</text>
           </view>
         </view>
         <view class="module-features">
-          <view class="feature-tag">
-            <text> </text>
-            <text>点餐</text>
-          </view>
-          <view class="feature-tag">
-            <text> </text>
-            <text>订单</text>
-          </view>
-          <view class="feature-tag">
-            <text>⚙️</text>
-            <text>管理</text>
-          </view>
+          <view class="feature-tag"><text>🍽️</text><text>在家吃</text></view>
+          <view class="feature-tag"><text>📍</text><text>收藏</text></view>
+          <view class="feature-tag"><text>👨‍👩‍👧</text><text>共享</text></view>
         </view>
       </view>
     </view>
 
-    <view class="module-card favorites animate-fade-in" style="animation-delay: 0.2s" bindtap="goToFavorites">
-      <view class="module-bg">
-        <view class="module-content">
-          <view class="module-icon-wrapper">
-            <text class="module-icon"> </text>
-          </view>
-          <view class="module-info">
-            <text class="module-title">好吃还想去</text>
-            <text class="module-desc">收藏美食，记录回忆</text>
-          </view>
-          <view class="module-arrow">
-            <text>›</text>
-          </view>
-        </view>
-        <view class="module-features">
-          <view class="feature-tag">
-            <text> </text>
-            <text>新增</text>
-          </view>
-          <view class="feature-tag">
-            <text> </text>
-            <text>收藏</text>
-          </view>
-          <view class="feature-tag">
-            <text> </text>
-            <text>导航</text>
-          </view>
-        </view>
-      </view>
-    </view>
-
-    <view class="module-card family animate-fade-in" style="animation-delay: 0.3s" bindtap="goToFamily">
-      <view class="module-bg">
-        <view class="module-content">
-          <view class="module-icon-wrapper">
-            <text class="module-icon"> </text>
-          </view>
-          <view class="module-info">
-            <text class="module-title">家庭空间</text>
-            <text class="module-desc">共享收藏，温馨家庭</text>
-          </view>
-          <view class="module-arrow">
-            <text>›</text>
-          </view>
-        </view>
-        <view class="module-features">
-          <view class="feature-tag">
-            <text>✉️</text>
-            <text>邀请</text>
-          </view>
-          <view class="feature-tag">
-            <text> </text>
-            <text>成员</text>
-          </view>
-          <view class="feature-tag">
-            <text> </text>
-            <text>空间</text>
-          </view>
-        </view>
-      </view>
-    </view>
-
-    <view class="module-card menstrual animate-fade-in" style="animation-delay: 0.4s" bindtap="goToMenstrual">
+    <view class="module-card menstrual animate-fade-in" style="animation-delay: 0.2s" bindtap="goToMenstrual">
       <view class="module-bg">
         <view class="module-content">
           <view class="module-icon-wrapper">
@@ -132,7 +61,7 @@
       </view>
     </view>
 
-    <view class="module-card coming-soon animate-fade-in" style="animation-delay: 0.5s">
+    <view class="module-card coming-soon animate-fade-in" style="animation-delay: 0.3s">
       <view class="module-bg">
         <view class="module-content">
           <view class="module-icon-wrapper">
@@ -145,6 +74,7 @@
         </view>
       </view>
     </view>
+
   </view>
 
   <view class="footer animate-fade-in" style="animation-delay: 0.5s">

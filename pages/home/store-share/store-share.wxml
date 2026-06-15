@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab {{mode === 'export' ? 'active' : ''}}" bindtap="switchTab" data-tab="export"><text>📤 分享我的收藏</text></view>
+    <view class="tab {{mode === 'import' ? 'active' : ''}}" bindtap="switchTab" data-tab="import"><text>📥 导入朋友的</text></view>
+  </view>
+
+  <view class="content" wx:if="{{mode === 'export'}}">
+    <view class="hero-card" wx:if="{{!shareCode && !loading}}">
+      <text class="hero-icon">🍜</text>
+      <text class="hero-title">分享你的美食收藏</text>
+      <text class="hero-desc">生成一个 6 位分享码，朋友输入后即可一键导入你的所有门店收藏（含图片）</text>
+      <view class="hero-btn" bindtap="doShare"><text>生成分享码</text></view>
+    </view>
+    <view class="loading-tip" wx:if="{{loading}}"><text>生成中...</text></view>
+    <view class="result-card" wx:if="{{shareCode}}">
+      <text class="result-icon">✅</text>
+      <text class="result-title">分享码已生成</text>
+      <text class="result-sub">含 {{storeCount}} 家门店</text>
+      <view class="code-box"><text class="code-text">{{shareCode}}</text></view>
+      <view class="btn-copy" bindtap="copyCode"><text>📋 复制分享码</text></view>
+      <view class="btn-cancel" bindtap="cancelShare"><text>取消分享</text></view>
+      <text class="hint">把分享码发给微信好友，好友在"导入"页输入即可</text>
+    </view>
+  </view>
+
+  <view class="content" wx:if="{{mode === 'import'}}">
+    <view class="input-card">
+      <text class="input-label">输入朋友的分享码</text>
+      <view class="input-row">
+        <input class="code-input" placeholder="6位分享码" value="{{inputCode}}" bindinput="onCodeInput" maxlength="6" />
+        <view class="btn-preview" bindtap="previewImport"><text>查看</text></view>
+      </view>
+    </view>
+    <view class="loading-tip" wx:if="{{loading}}"><text>查找中...</text></view>
+    <view class="preview-card" wx:if="{{preview.length > 0 && !importResult}}">
+      <text class="preview-title">共 {{storeCount}} 家门店待导入</text>
+      <view class="preview-list">
+        <view class="preview-item" wx:for="{{preview}}" wx:key="name">
+          <text class="p-name">{{item.name}}</text>
+          <view class="p-meta"><text class="p-cat">{{item.category}}</text><text class="p-star" wx:if="{{item.rating}}">⭐{{item.rating}}</text></view>
+        </view>
+      </view>
+      <view class="btn-import" bindtap="doImport"><text>一键导入全部</text></view>
+    </view>
+    <view class="result-card" wx:if="{{importResult}}">
+      <text class="result-icon">🎉</text>
+      <text class="result-title">导入完成</text>
+      <view class="result-rows">
+        <text class="r-row">✅ 成功 {{importResult.imported}} 家</text>
+        <text class="r-row" wx:if="{{importResult.skipped > 0}}">⏭️ 跳过重复 {{importResult.skipped}} 家</text>
+        <text class="r-row" wx:if="{{importResult.failed > 0}}">❌ 失败 {{importResult.failed}} 家</text>
+      </view>
+    </view>
+  </view>
+</view>

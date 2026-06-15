@@ -17,7 +17,7 @@ Target: 以家庭为单位的私有空间辅助助手，后期支持多家庭共
   - fast load
   - simple UX
   - lightweight data
-  - local-first
+  - cloud-primary for lightweight structured data that needs reminder/sync
   - privacy by default
   - security by design
   - review compliance
@@ -59,10 +59,24 @@ Rules:
 **已有模块文档索引：**
 | 模块 | 文档 | 关键文件 |
 |------|------|----------|
-| 好吃还想去 | `ModuleScript/好吃还想去v2.5开发文档.md` | `pages/stores/*`, `utils/store.js` |
+| 我们的小家 | `ModuleScript/宝宝不难受/我们的小家开发文档v2.0.md` | `pages/home/*`, `utils/home-space.js`, `utils/home-store.js`, `utils/home-meal.js` |
+| 好吃还想去 | `ModuleScript/好吃还想去v2.5开发文档.md` | `pages/stores/*`, `utils/store.js`（将迁入我们的小家） |
 | 姨妈助手 | `ModuleScript/姨妈助手开发文档v3.0.md` | `pages/period/*`, `utils/cycle-engine.js` |
 | 不要忘咯 | `ModuleScript/不要忘咯.txt` | `pages/countdown/*`, `utils/countdown-engine.js` |
 | 女生神器 | `ModuleScript/女生神器.txt` | 待开发 |
+
+**"我们的小家"模块强制数据隔离规则（开发时逐条自查）：**
+
+开发"我们的小家"下任何功能时，**必须**在提交代码前逐条确认：
+
+- [ ] 数据模型包含 `ownerOpenId`（创建者）+ `spaceId`（所属空间）+ `scopeType`（private/shared）
+- [ ] 查询过滤同时覆盖私有数据（`ownerOpenId`）和共享数据（`spaceId`），禁止全表查询
+- [ ] 写入操作校验当前用户 = `ownerOpenId`，禁止修改他人数据
+- [ ] 页面层不直查数据库，统一走 util 层（home-store.js / home-meal.js / home-space.js）
+- [ ] 通知/提醒仅发送给目标空间成员，不广播
+- [ ] 新模块不访问其他模块的数据集合
+
+详见 `ModuleScript/宝宝不难受/我们的小家开发文档v2.0.md` 第 10.7 节。
 
 ### 2.2 Cross-Module Impact Awareness / 跨模块影响意识
 
@@ -99,6 +113,24 @@ Rules:
 - Avoid pre-baking speculative future fields.
 - Avoid storing redundant summaries if they can be derived quickly.
 - 10年经期数据约15KB即可，不需要富文本、附件或大字段。
+
+### 3.1 Storage Strategy by Data Size / 按数据量分级存储
+
+核心原则：**在不影响功能完整性的前提下，大容量数据优先本地存储，小容量结构化数据上传云端**。
+
+| 数据类型 | 示例 | 存储位置 | 原因 |
+|----------|------|----------|------|
+| 大容量非结构化数据 | 门店图片、菜品图片 | 云存储 + 本地缓存 | 单条 >100KB，占空间大 |
+| 小容量结构化数据 | 经期记录、门店信息、设置 | 云数据库 + 本地缓存 | 单条 <1KB，需云端计算能力 |
+| 安全敏感数据 | 锁屏密码、Token | 仅本地，永不上云 | 合规与隐私要求 |
+
+**判断逻辑：**
+- 数据需要云端计算能力（如定时触发器、跨用户查询）→ 必须上云，无论大小
+- 单条数据 >10KB 且仅需本地展示 → 优先本地
+- 单条数据 <1KB → 云主存 + 本地缓存，享受云端能力
+- 密码、凭据、高敏健康数据 → 仅本地加密存储
+
+**经期模块应用：** 经期记录每条约 80 字节，10 年仅 55KB。数据量极小且需要云定时触发器实现精准提醒，因此采用云数据库主存 + 本地缓存双写策略。锁屏密码仅本地存储，不入云不入导出。
 
 ### 3.2 Daily facts vs aggregated summaries / 单日事实与聚合摘要分离
 
@@ -156,7 +188,7 @@ For record-entry panels:
 
 ## 5. Privacy Rules / 隐私规则
 
-- Sensitive data stays local-first unless the feature explicitly requires sync.
+- Sensitive lightweight structured data that requires reminder, sync, or cloud scheduling should use cloud-primary with local-cache fallback.
 - Do not expose sensitive raw data in unrelated pages.
 - Multi-user or publish-ready assumptions must not leak one user's data into another's scope.
 - 服务通知文案不包含敏感词（如"月经""排卵"），使用委婉表达。
@@ -385,7 +417,7 @@ Before considering a task done, verify:
 
 ### 体验
 - UX is still simple
-- lightweight/local-first goals remain intact
+- lightweight/fast/simple goals remain intact, while cloud-primary reminder flows stay correct
 - future multi-family isolation is not made harder
 - unrelated modules were not modified
 - 没有把可计算结果错误地长期落库
@@ -414,3 +446,138 @@ Do not:
 - **禁止**在 console.log 中输出用户敏感数据
 - **禁止**跳过输入校验直接使用用户输入
 - **禁止**无错误处理的网络/云函数调用
+- **禁止**用 `saveSettings({ singleField })` 只传单个字段——会覆盖所有其他设置。必须传完整 settings 对象
+
+## 14. WeChat Cloud Patterns / 微信云开发实战模式
+
+以下是从姨妈助手模块开发中总结的关键模式，后续新模块应直接复用。
+
+### 14.1 订阅消息模板对接
+
+**模板字段必须严格匹配**：去微信公众平台查看模板详情，使用真实字段名（如 `thing3`/`date1`/`time4`），不可猜测为 `thing1`/`date2`。字段名错一个就发送失败（errcode=47003）。
+
+**订阅授权判断**：`wx.requestSubscribeMessage` 的 `success` 回调不代表用户同意——需检查 `res[templateId]` 的值：`'accept'` 同意 / `'reject'` 拒绝 / `'ban'` 被封禁。
+
+### 14.2 云函数定时触发器的限制
+
+**`cloud.openapi` 不可用于定时触发器**：微信平台明确要求云调用必须"从小程序端触发"。定时触发器没有用户上下文，`cloud.openapi` 会返回 `-501001`。解决方案：HTTP API + access_token，用云函数环境变量存储 APPID/SECRET（加密存储，合法安全）。
+
+**时区问题**：云函数默认 UTC 时间，需手动 `new Date(now.getTime() + 8*60*60*1000)` 转北京时间。
+
+### 14.3 设置持久化注意事项
+
+**不要部分保存设置**：`saveSettings({ field: value })` 会与 `getDefaultSettings()` 做 `Object.assign` 合并，如果只传一个字段，其他字段会被覆盖为默认值。始终传完整的 settings 对象，或使用独立的 storage key 存储 UI 状态。
+
+### 14.4 通知链路去重
+
+**避免多通道重复发送**：如果同时有定时器 + 客户端触发两个通道，会导致用户收到重复通知。选择单一通道：定时器场景用定时器唯一发送，客户端场景用客户端唯一发送，不要混合。
+
+### 14.5 体验版/正式版环境区分
+
+`miniprogram_state` 必须与当前运行环境匹配：
+- 开发调试 → `'developer'`
+- 体验版 → `'trial'`
+- 正式版 → `'formal'`
+环境不匹配会导致通知链接无法正确跳转。
+
+## 15. Manual Operation Notifications / 手动操作主动提醒
+
+### 15.1 订阅消息模板
+
+当代码中需要调用 `wx.requestSubscribeMessage` 或发送订阅消息时，**必须**暂停施工，主动向用户索要模板信息：
+
+```
+⚠️ 需要手动操作：配置订阅消息模板
+
+请在微信公众平台（mp.weixin.qq.com）→ 功能 → 订阅消息 → 我的模板中，
+确认或新增以下模板，并提供详细内容：
+
+模板名称：_______________
+模板 ID：_______________
+详细内容：
+（请复制黏贴类似以下格式的内容）
+{{thing1.DATA}}
+{{date2.DATA}}
+...
+```
+
+**收到用户提供的模板信息后**，将其记录到模块开发文档中，并严格按模板字段名填充消息数据。
+
+### 15.2 其他必须主动提醒的手动操作
+
+| 时机 | 提醒内容 |
+|------|---------|
+| 新建云数据库集合 | 提醒在云开发控制台创建集合并按文档配置安全规则 |
+| 新建/修改云函数 | 提醒在微信开发者工具中右键云函数 → "上传并部署" |
+| 首次使用位置权限 | 提醒在 app.json 声明 `scope.userLocation`，且需在调用前展示用途说明 |
+| 涉及隐私数据收集 | 提醒更新隐私政策页面 |
+| 涉及订阅消息 | 提醒配置模板 + 索要模板详情 |
+| 准备发布前 | 提醒按发布前检查清单逐条确认 |
+
+### 15.3 交付时的格式要求
+
+每个开发切片完成后，如涉及上述手动操作，交付报告中**必须**单独列出：
+
+```
+## 手动操作提醒
+- [ ] [操作名称]：[具体说明和步骤]
+```
+
+**不得**在用户未确认手动操作完成的情况下，假设相关功能可用。
+
+## 16. Auto-Check After Development / 开发后自动检查
+
+每次完成代码开发后，**必须**运行项目自动检查脚本，形成 "开发→检查→反馈→修复" 的闭环。
+
+### 16.1 检查脚本
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/check-project.ps1
+```
+
+### 16.2 检查维度
+
+| # | 检查项 | 检查内容 |
+|---|--------|---------|
+| 1 | 页面完整性 | 每个 app.json 注册的页面是否有 4 件套（.js/.json/.wxml/.wxss） |
+| 2 | require 路径 | 所有 JS 文件的 require 路径是否指向存在的文件 |
+| 3 | JSON 有效性 | 所有 .json 文件是否语法正确 |
+| 4 | 云函数完整性 | 每个云函数目录是否包含 index.js + package.json |
+| 5 | 数据隔离 | pages/home 下的 JS 是否直接调用了 wx.cloud.database() |
+| 6 | 入口检查 | 首页是否包含 goToHome 跳转 |
+| 7 | exports 匹配 | 每个 util 文件导出的函数是否与预期接口一致 |
+
+### 16.3 三轮循环规则
+
+每个阶段的开发交付前，**必须**执行以下三轮循环：
+
+```
+开发 → 检查 → 反馈 → 修复   [第 1 轮]
+    ↓
+  检查 → 反馈 → 修复         [第 2 轮]
+    ↓
+  检查 → 反馈 → 修复         [第 3 轮]
+    ↓
+  全部通过 → 交付
+```
+
+**规则：**
+- 每轮检查后，0 个 FAIL 才算本轮通过
+- 第 1 轮允许有 FAIL，用于自我发现和修复
+- 第 2 轮允许有 FAIL，用于深度修复
+- 第 3 轮必须全部 PASS（122/122），否则不得交付
+- 如第 3 轮仍有 FAIL，标记为"需人工介入"并报告用户
+
+### 16.4 交付报告中的检查结果
+
+```markdown
+## 自动检查结果
+
+| 轮次 | 结果 | 说明 |
+|------|------|------|
+| 第 1 轮 | X 错误 | 已修复：xxx |
+| 第 2 轮 | X 错误 | 已修复：xxx |
+| 第 3 轮 | 0 错误 | 全部通过 |
+
+check-project.ps1: 122/122 PASS
+```

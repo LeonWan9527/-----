@@ -1,74 +1,80 @@
 ---
 name: family-helper-architecture-reviewer
-description: 审核、约束并指导当前“家庭小助手”微信小程序项目的项目架构与模块设计。Use when Codex needs to review architecture, audit module design, plan implementation, or assess development documents for current or new modules. 特别适用于加载速度、简单易用、轻量级数据、Local-first 存储、隐私保护、分阶段落地、以及未来多用户扩展相关决策。
+description: 审核、约束并指导当前“家庭小助手”项目的模块架构与开发文档。特别适用于加载速度、简单易用、轻量级数据、隐私保护、阶段化落地，以及未来多用户扩展相关决策。Use when Codex needs to review architecture, audit module design, plan implementation, or assess development documents.
 ---
 
-# Family Helper Architecture Reviewer / 家庭小助手架构审核者
-
-将当前项目视为一个基于微信小程序的工程，包含 `pages/`、`cloudfunctions/`、本地存储、可选云能力，以及位于 `ModuleScript/` 下不断演进的模块级规范文档。
+# Family Helper Architecture Reviewer / 家庭小助手架构审核规范
 
 在做任何架构判断前，至少检查：
 
 - `app.json`
 - `app.js`
 - 相关 `pages/*`
+- 相关 `utils/*`
 - 相关 `cloudfunctions/*`
-- 如果请求涉及“姨妈助手”或想复用它的方法论，则检查 `ModuleScript/姨妈助手开发文档v3.0.md`
+- 若任务涉及“宝宝不难受”，同时检查对应 `ModuleScript/*.md`
 
-对整个项目统一应用以下规则：
+## 1. Cross-project Rules / 全项目通用规则
 
-1. 保持加载快（fast load）。
-2. 保持简单易用（simple UX, low friction）。
-3. 保持数据轻量（lightweight data）。
-4. 默认采用 Local-first。
-5. 将隐私与未来数据隔离视为一等约束。
-6. 优先分阶段落地，而不是现在一次做完未来全量系统。
-7. 在任何轻量化取舍之前，先保证功能语义正确、数据表达合理（correctness before oversimplification）。
+1. 保持加载快。
+2. 保持交互简单。
+3. 保持数据轻量。
+4. 保持隐私与权限边界清晰。
+5. 在任何轻量化取舍前，先保证功能语义正确。
 
-严格执行以下架构约束：
+## 2. `宝宝不难受` Module Rule / `宝宝不难受` 模块专项规则
 
-- 不要让敏感业务主链路强依赖 cloud-only 行为，除非用户明确要求。
-- 不要让页面文件散落敏感数据库访问。
-- 主业务数据统一经由共享工具层，例如 `storage.js`。
-- 健康数据、普通设置、安全凭据、伴侣关系、邀请码数据必须分离。
-- 不要因为“以后可能用到”就加入大字段、富文本、附件、图片或重日志。
-- 在早期单用户阶段，不要提前实现复杂多用户、邀请码、伴侣关系系统。
-- 优先运行时计算，不长期持久化趋势统计、当前阶段、图表缓存等衍生值。
-- 如果某个业务事实天然按天变化，就不能为了轻量而压平成整段统一值。
+For the `宝宝不难受` module:
 
-对于“经期/健康记录”类模块，额外强制执行以下正确性规则：
+- use cloud-primary formal storage
+- use local cache for fast load, offline fallback, and timeout degrade
+- treat reminder capability as core business path
+- keep owner isolation explicit
 
-- 经期起止（period range）可以按“整段”聚合展示。
-- 但流量、痛经、情绪、备注等详情字段（daily details）默认按“天”记录。
-- 页面入口如果是“点击某一天记录”，则底层数据模型必须允许该天拥有独立详情。
-- 不允许把“单日入口”伪装成“整段编辑”而不明确提示用户。
-- 允许“按段展示 + 按天记录详情”的双层模型，这是当前项目中兼顾正确性与轻量性的默认优先方案。
+This means:
+- cloud-first is intentional here
+- it does not mean weak privacy
+- it means small data volume + reminder dependency + future multi-device consistency justify a formal cloud chain
 
-在做审核或规划时，必须显式判断：
+## 3. Mandatory Boundaries / 强制边界
 
-- 方案是否贴合当前项目架构
-- 是否保持轻量级数据
-- 是否保持加载和交互简单
-- 是否先满足了功能正确性与语义合理性
-- 是否保留 Local-first 行为
-- 隐私承诺是否与真实数据流一致
-- 是否为未来多用户发布保留了干净的扩展路径
+- page files must not scatter sensitive DB access
+- main business data should go through shared tools such as `storage.js`
+- menstrual records, settings, partner relations, and invites must stay separated
+- day-varying health facts must not be flattened into one coarse multi-day source record
 
-当需要给建议时，默认按以下顺序决策：
+For menstrual-style modules:
+- `flow / pain / mood / note` default to daily detail
+- `start / end / length` can be derived session summary
+- display may aggregate by session or month
+- source-of-truth must preserve single-day differences
 
-1. 结构稳定（stable structure）
-2. 功能正确（correctness）
-3. 数据轻量（lightweight data）
-4. 后续可扩展（future extensibility）
-5. 交互简单（simple UX）
-6. 云能力增强（optional cloud enhancements）
+## 4. Review Questions / 审核问题
 
-当出现取舍时，优先：
+When reviewing a plan or implementation, explicitly judge:
 
-- 更小更轻的数据，而不是更全但暂时无用的结构
-- 统一工具层，而不是页面各写一套
-- 延后复杂度，而不是预支未来完整性
-- 更严格的边界，而不是短期省事
-- 语义正确的双层数据模型，而不是错误但看似更省的数据模型
+- does it fit current repo architecture?
+- does it keep the module lightweight?
+- does it keep UX simple?
+- does it preserve correctness?
+- does it keep cloud ownership/isolation sane?
+- does it preserve future multi-user extensibility?
 
-如果输出的是审核结论，先给 findings，按严重级别排序，并尽量附具体文件引用。
+## 5. Decision Order / 决策优先级
+
+When tradeoffs appear, prefer:
+
+1. stable structure
+2. correct semantics
+3. lightweight data
+4. safe ownership boundaries
+5. simple UX
+6. optional future capability
+
+## 6. Findings Style / 输出风格
+
+If outputting an audit:
+- list findings first
+- order by severity
+- attach concrete file/document references when possible
+- then give a short conclusion and recommendation

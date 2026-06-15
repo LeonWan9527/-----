@@ -1,0 +1,35 @@
+.container { height: 100vh; display: flex; flex-direction: column; background: #F5FFFD; }
+
+.main-layout { display: flex; flex: 1; overflow: hidden; }
+
+.left-bar { width: 180rpx; flex-shrink: 0; background: #FFF; border-right: 1rpx solid #F0F0F0; }
+.cat-item { display: flex; align-items: center; padding: 22rpx 16rpx; font-size: 26rpx; color: #666; position: relative; gap: 8rpx; }
+.cat-item.active { color: #4ECDC4; font-weight: 600; background: #F5FFFD; }
+.cat-item.active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4rpx; height: 32rpx; background: #4ECDC4; border-radius: 2rpx; }
+.cat-emoji { font-size: 28rpx; flex-shrink: 0; }
+.cat-name { white-space: nowrap; }
+
+.right-content { flex: 1; min-width: 0; height: 100%; }
+.top-tools { display: flex; align-items: center; padding: 16rpx 16rpx; gap: 8rpx; background: #FFF; border-bottom: 1rpx solid #F0F0F0; min-height: 72rpx; }
+.tool-btn { padding: 14rpx 20rpx; border-radius: 20rpx; font-size: 24rpx; }
+.pick-btn { background: #FFF5F0; color: #FF6B6B; white-space: nowrap; }
+.share-btn { width: 52rpx; height: 52rpx; border-radius: 50%; background: #F5F5F5; display: flex; align-items: center; justify-content: center; font-size: 24rpx; }
+.add-btn { background: #4ECDC4; color: #FFF; margin-left: auto; white-space: nowrap; }
+
+.store-list { padding: 12rpx 16rpx; padding-bottom: 40rpx; }
+.store-card { display: flex; gap: 14rpx; padding: 18rpx; margin-bottom: 12rpx; background: #FFF; border-radius: 16rpx; box-shadow: 0 1rpx 8rpx rgba(0,0,0,0.04); overflow: hidden; }
+.card-img { width: 130rpx; height: 130rpx; border-radius: 12rpx; flex-shrink: 0; }
+.card-placeholder { background: #F0FFFD; display: flex; align-items: center; justify-content: center; font-size: 52rpx; }
+.card-info { flex: 1; min-width: 0; overflow: hidden; }
+.card-name { display: block; font-size: 30rpx; font-weight: 600; color: #333; margin-bottom: 4rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-stars { font-size: 24rpx; color: #FFB800; letter-spacing: 2rpx; margin-bottom: 4rpx; }
+.card-row3 { display: flex; align-items: center; gap: 10rpx; flex-wrap: wrap; margin-bottom: 4rpx; }
+.card-cat { font-size: 22rpx; color: #4ECDC4; background: #E8FFFA; padding: 2rpx 10rpx; border-radius: 8rpx; }
+.card-price { font-size: 22rpx; color: #F4A460; }
+.card-visit { font-size: 22rpx; color: #BBB; }
+.card-addr { display: block; font-size: 24rpx; color: #999; word-break: break-all; line-height: 1.4; margin-top: 2rpx; }
+
+.empty { text-align: center; padding: 80rpx 0; color: #CCC; font-size: 28rpx; }
+.empty-emoji { display: block; font-size: 64rpx; margin-bottom: 12rpx; }
+.empty-btn { display: inline-block; margin-top: 16rpx; padding: 14rpx 32rpx; background: #4ECDC4; color: #FFF; border-radius: 40rpx; font-size: 26rpx; }
+.loading-tip { text-align: center; padding: 80rpx 0; color: #999; }

@@ -1,0 +1,108 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab-nav {{currentTab === 'order' ? 'active' : ''}}" bindtap="switchTab" data-tab="order"><text>点餐</text></view>
+    <view class="tab-nav {{currentTab === 'history' ? 'active' : ''}}" bindtap="switchTab" data-tab="history"><text>订单</text></view>
+    <view class="tab-nav {{currentTab === 'manage' ? 'active' : ''}}" bindtap="switchTab" data-tab="manage"><text>管理</text></view>
+  </view>
+
+  <!-- 点餐 -->
+  <view class="order-layout" wx:if="{{currentTab === 'order'}}">
+    <scroll-view class="order-left" scroll-y>
+      <view class="ocat-item {{currentCategory === item ? 'active' : ''}}" wx:for="{{categories}}" wx:key="*this" bindtap="switchCategory" data-cat="{{item}}"><text>{{item}}</text></view>
+    </scroll-view>
+    <scroll-view class="order-right" scroll-y>
+      <view class="dish-list" wx:if="{{!dishLoading}}">
+        <view class="dish-card" wx:for="{{filteredDishes}}" wx:key="_id">
+          <view class="dish-img-wrap">
+            <image class="dish-img" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" />
+            <view class="dish-img dish-placeholder" wx:if="{{!item.image}}"><text>{{item.category.slice(0, 2)}}</text></view>
+          </view>
+          <view class="dish-info">
+            <text class="dish-name">{{item.name}}</text>
+            <text class="dish-ordered" wx:if="{{item.orderCount > 0}}">已点 {{item.orderCount}} 次</text>
+          </view>
+          <view class="dish-ctrl">
+            <view class="ctrl-minus" bindtap="minusDish" data-id="{{item._id}}"><text>−</text></view>
+            <text class="ctrl-cnt">{{item.count || 0}}</text>
+            <view class="ctrl-plus" bindtap="addDish" data-id="{{item._id}}"><text>+</text></view>
+          </view>
+        </view>
+        <view class="empty" wx:if="{{filteredDishes.length === 0}}"><text>还没有菜品，去"管理"页添加吧~</text></view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 订单 -->
+  <view class="tab-content" wx:if="{{currentTab === 'history'}}">
+    <view class="order-list" wx:if="{{!orderLoading}}">
+      <view class="order-group" wx:for="{{groupedOrders}}" wx:key="date">
+        <view class="group-date"><text>{{item.date}}</text></view>
+        <view class="order-card {{o.isSwiped ? 'swiped' : ''}}" wx:for="{{item.orders}}" wx:for-item="o" wx:for-index="oi" wx:key="_id">
+          <view class="order-body" bindtouchstart="touchStart" bindtouchend="touchEnd" data-gi="{{index}}" data-oi="{{oi}}" bindtap="tapOrderBody">
+            <view class="order-top">
+              <text class="order-time">{{o.time}}</text>
+              <view class="order-status-dot {{o.status === 'completed' ? 'done' : 'pending'}}"></view>
+            </view>
+            <view class="order-items"><text class="order-item" wx:for="{{o.dishes}}" wx:key="dishId" wx:for-item="d">{{d.name}}×{{d.count}}</text></view>
+            <text class="order-remark" wx:if="{{o.remark}}">{{o.remark}}</text>
+            <view class="order-confirm-btn" wx:if="{{o.status === 'pending'}}">
+              <view class="confirm-btn" catchtap="confirmDone" data-id="{{o._id}}" data-gi="{{index}}" data-oi="{{oi}}"><text>确认完成</text></view>
+            </view>
+            <view class="order-done-tag" wx:if="{{o.status === 'completed'}}"><text>已完成</text></view>
+          </view>
+          <view class="order-actions">
+            <view class="action-btn reorder-btn" catchtap="reorder" data-id="{{o._id}}"><text>再次下单</text></view>
+            <view class="action-btn delete-btn" catchtap="deleteOrderItem" data-id="{{o._id}}"><text>删除</text></view>
+          </view>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{groupedOrders.length === 0}}"><text>还没有订单记录</text></view>
+    </view>
+  </view>
+
+  <!-- 管理 -->
+  <view class="tab-content" wx:if="{{currentTab === 'manage'}}">
+    <view class="manage-toolbar"><text>共 {{managedDishes.length}} 道菜</text><view class="btn-add-dish" bindtap="goToAddDish"><text>+ 添加</text></view></view>
+    <view class="manage-list">
+      <view class="manage-card" wx:for="{{managedDishes}}" wx:key="_id" bindtap="goToDishDetail" data-id="{{item._id}}">
+        <image class="mcard-img" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" />
+        <view class="mcard-img mcard-placeholder" wx:if="{{!item.image}}"><text>{{item.category.slice(0, 2)}}</text></view>
+        <view class="mcard-info"><text class="mcard-name">{{item.name}}</text><text class="mcard-cat">{{item.category}}</text></view>
+        <view class="mcard-actions">
+          <view class="icon-btn" catchtap="goToEditDish" data-id="{{item._id}}"><text>✏️</text></view>
+          <view class="icon-btn del-icon" catchtap="deleteDishItem" data-id="{{item._id}}"><text>🗑️</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 购物车栏 -->
+  <view class="cart-bar" wx:if="{{currentTab === 'order'}}" bindtap="openCart">
+    <view class="cart-icon-wrap"><text class="cart-icon">🛒</text><view class="cart-badge" wx:if="{{cartItems.length > 0}}"><text>{{cartItems.length}}</text></view></view>
+    <text class="cart-hint" wx:if="{{cartItems.length === 0}}">选择菜品开始点单</text>
+    <text class="cart-summary" wx:if="{{cartItems.length > 0}}">{{cartItems.length}} 项</text>
+    <view class="cart-submit {{cartItems.length > 0 ? '' : 'disabled'}}" catchtap="submitOrder"><text>去下单</text></view>
+  </view>
+
+  <!-- 购物车浮层 -->
+  <view class="cart-popup-mask" wx:if="{{showCartPopup}}" bindtap="closeCart"></view>
+  <view class="cart-popup {{showCartPopup ? 'show' : ''}}">
+    <view class="popup-handle"></view>
+    <view class="popup-header"><text>已选菜品</text></view>
+    <scroll-view class="popup-list" scroll-y>
+      <view class="popup-item" wx:for="{{cartItems}}" wx:key="dishId">
+        <text class="popup-name">{{item.name}}</text>
+        <view class="popup-ctrl"><view class="ctrl-minus small" catchtap="cartMinus" data-id="{{item.dishId}}"><text>−</text></view><text class="popup-cnt">{{item.count}}</text><view class="ctrl-plus small" catchtap="addDish" data-id="{{item.dishId}}"><text>+</text></view></view>
+      </view>
+    </scroll-view>
+    <view class="popup-footer"><text>共 {{cartItems.length}} 项</text><view class="cart-submit" catchtap="confirmOrder"><text>确认下单</text></view></view>
+  </view>
+
+  <!-- 备注弹窗 -->
+  <view class="remark-mask" wx:if="{{showRemarkModal}}" bindtap="closeRemark"></view>
+  <view class="remark-modal" wx:if="{{showRemarkModal}}">
+    <view class="remark-header"><text>添加备注</text><view class="remark-close" bindtap="closeRemark"><text>×</text></view></view>
+    <textarea class="remark-input" placeholder="如：少辣、不要香菜..." value="{{remark}}" bindinput="onRemarkInput" />
+    <view class="remark-btn" bindtap="confirmOrder"><text>确认下单</text></view>
+  </view>
+</view>

@@ -51,6 +51,10 @@ Page({
     wx.navigateTo({ url: '/pages/family/family' })
   },
 
+  goToHome() {
+    wx.navigateTo({ url: '/pages/home/index/index' })
+  },
+
   goToMenstrual() {
     wx.navigateTo({ url: '/pages/menstrual/index/index' })
   }

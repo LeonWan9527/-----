@@ -1,0 +1,15 @@
+.container { min-height: 100vh; background: #FFF8F5; padding-bottom: 120rpx; }
+.image-picker { height: 320rpx; margin: 24rpx; border-radius: 20rpx; overflow: hidden; background: #FFF0F5; }
+.picker-img { width: 100%; height: 100%; }
+.picker-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12rpx; }
+.picker-emoji { font-size: 56rpx; }
+.picker-hint { font-size: 26rpx; color: #FF6B6B; }
+.form-section { padding: 0 24rpx; }
+.form-group { background: #FFF; border-radius: 16rpx; padding: 20rpx 24rpx; margin-bottom: 16rpx; box-shadow: 0 1rpx 6rpx rgba(0,0,0,0.04); }
+.form-label { display: block; font-size: 26rpx; color: #999; margin-bottom: 8rpx; }
+.form-input { width: 100%; height: 56rpx; font-size: 30rpx; color: #333; }
+.form-textarea { width: 100%; min-height: 120rpx; font-size: 28rpx; padding: 8rpx 0; }
+.form-picker { display: flex; align-items: center; justify-content: space-between; height: 56rpx; font-size: 30rpx; color: #333; }
+.picker-arrow { font-size: 28rpx; color: #CCC; }
+.save-section { position: fixed; bottom: 0; left: 0; right: 0; padding: 20rpx 24rpx; padding-bottom: calc(20rpx + env(safe-area-inset-bottom)); background: #FFF; box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.06); }
+.btn-save { text-align: center; padding: 24rpx; background: linear-gradient(135deg, #A8DFC0, #7EC8A0); border-radius: 40rpx; color: #FFF; font-size: 32rpx; }

@@ -10,8 +10,7 @@ Component({
 
   data: {
     weekdays: ['一', '二', '三', '四', '五', '六', '日'],
-    days: [],
-    _lastBuildKey: ''
+    days: []
   },
 
   observers: {
@@ -24,10 +23,6 @@ Component({
     buildCalendar() {
       const { year, month, marks } = this.data
       if (!year || !month) return
-
-      const buildKey = `${year}-${month}-${Object.keys(marks || {}).length}`
-      if (buildKey === this.data._lastBuildKey) return
-      this.data._lastBuildKey = buildKey
 
       const firstDay = new Date(year, month - 1, 1)
       const startWeekday = (firstDay.getDay() + 6) % 7

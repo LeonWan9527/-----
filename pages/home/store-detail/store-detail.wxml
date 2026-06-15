@@ -1,0 +1,60 @@
+<view class="container" wx:if="{{!loading && store}}">
+  <view class="hero">
+    <image class="hero-img" src="{{store.image}}" mode="aspectFill" wx:if="{{store.image}}" />
+    <view class="hero-placeholder" wx:if="{{!store.image}}">
+      <text class="hero-emoji">🍽️</text>
+    </view>
+    <view class="hero-overlay">
+      <text class="hero-name">{{store.name}}</text>
+      <view class="hero-tags">
+        <text class="hero-category">{{store.category}}</text>
+        <text class="hero-rating" wx:if="{{store.rating}}">⭐ {{store.rating}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="info-section">
+    <view class="info-row" wx:if="{{store.avgPricePerPerson}}">
+      <text class="info-label">人均</text>
+      <text class="info-value">¥{{store.avgPricePerPerson}}/人</text>
+    </view>
+    <view class="info-row" wx:if="{{store.address}}">
+      <text class="info-label">地址</text>
+      <text class="info-value">{{store.address}}</text>
+      <view class="locate-icon" wx:if="{{store.latitude && store.longitude}}" bindtap="openLocation"><text>📍</text></view>
+    </view>
+    <view class="info-row" wx:if="{{store.remark}}">
+      <text class="info-label">备注</text>
+      <text class="info-value">{{store.remark}}</text>
+    </view>
+  </view>
+
+  <view class="visit-section">
+    <view class="visit-card">
+      <text class="visit-label">去过次数</text>
+      <view class="visit-controls">
+        <view class="visit-btn minus" bindtap="minusVisit" bindlongpress="minusVisit">
+          <text>−</text>
+        </view>
+        <text class="visit-count">{{store.visitCount || 0}}</text>
+        <view class="visit-btn plus" bindtap="addVisit">
+          <text>+</text>
+        </view>
+      </view>
+      <text class="visit-hint">点击 +1 记录去过，长按 − 纠错</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <view class="btn-edit" bindtap="goToEdit">
+      <text>✏️ 编辑</text>
+    </view>
+    <view class="btn-delete" bindtap="deleteCurrent">
+      <text>🗑️ 删除</text>
+    </view>
+  </view>
+</view>
+
+<view class="loading-wrap" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="result-card" wx:if="{{status === 'loading'}}">
+    <view class="loading-spinner"></view>
+    <text class="result-text">正在验证邀请...</text>
+  </view>
+
+  <view class="result-card animate-fade-in" wx:if="{{status === 'success'}}">
+    <text class="result-emoji">🎉</text>
+    <text class="result-title">加入成功</text>
+    <text class="result-text">{{message}}</text>
+    <text class="result-sub">即将跳转到成员页...</text>
+  </view>
+
+  <view class="result-card animate-fade-in" wx:if="{{status === 'expired'}}">
+    <text class="result-emoji">⏰</text>
+    <text class="result-title">邀请已过期</text>
+    <text class="result-text">{{message || '邀请已超过24小时有效期'}}</text>
+    <text class="result-sub">请联系邀请人重新发送邀请</text>
+    <view class="btn-wrap">
+      <view class="btn-primary" bindtap="goHome">
+        <text>返回首页</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-card animate-fade-in" wx:if="{{status === 'self'}}">
+    <text class="result-emoji">😅</text>
+    <text class="result-title">不能加入自己的空间</text>
+    <text class="result-text">{{message}}</text>
+    <view class="btn-wrap">
+      <view class="btn-primary" bindtap="goHome">
+        <text>返回首页</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-card animate-fade-in" wx:if="{{status === 'error'}}">
+    <text class="result-emoji">😢</text>
+    <text class="result-title">出错了</text>
+    <text class="result-text">{{message || '无效的邀请链接'}}</text>
+    <view class="btn-wrap">
+      <view class="btn-primary" bindtap="goHome">
+        <text>返回首页</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,81 @@
+<view class="container">
+  <view class="header animate-fade-in">
+    <view class="header-title-wrap">
+      <text class="header-emoji">🏠</text>
+      <text class="header-title">我们的小家</text>
+    </view>
+    <text class="header-subtitle">好吃的、好玩的，都在这里</text>
+  </view>
+
+  <view class="modules" wx:if="{{!loading}}">
+    <view class="module-card card-meal animate-fade-in" style="animation-delay: 0.1s" bindtap="goToMeal">
+      <view class="card-left-bar"></view>
+      <view class="card-content">
+        <view class="card-icon-wrap">
+          <text class="card-icon">🍽️</text>
+        </view>
+        <view class="card-info">
+          <text class="card-title">今天在家吃</text>
+          <text class="card-desc">温馨点餐，美味共享</text>
+        </view>
+        <view class="card-arrow">
+          <text>›</text>
+        </view>
+      </view>
+      <view class="card-tags">
+        <view class="tag"><text>📋</text><text>点餐</text></view>
+        <view class="tag"><text>📜</text><text>订单</text></view>
+        <view class="tag"><text>⚙️</text><text>管理</text></view>
+      </view>
+    </view>
+
+    <view class="module-card card-store animate-fade-in" style="animation-delay: 0.2s" bindtap="goToStores">
+      <view class="card-left-bar"></view>
+      <view class="card-content">
+        <view class="card-icon-wrap">
+          <text class="card-icon">🍜</text>
+        </view>
+        <view class="card-info">
+          <text class="card-title">好吃还想去</text>
+          <text class="card-desc">收藏美食，记录回忆</text>
+        </view>
+        <view class="card-arrow">
+          <text>›</text>
+        </view>
+      </view>
+      <view class="card-tags">
+        <view class="tag"><text>🎲</text><text>随便点</text></view>
+        <view class="tag"><text>⭐</text><text>收藏</text></view>
+        <view class="tag"><text>📤</text><text>分享</text></view>
+      </view>
+    </view>
+
+    <view class="module-card card-family animate-fade-in" style="animation-delay: 0.3s" bindtap="goToMembers">
+      <view class="card-left-bar"></view>
+      <view class="card-content">
+        <view class="card-icon-wrap">
+          <text class="card-icon">👨‍👩‍👧</text>
+        </view>
+        <view class="card-info">
+          <text class="card-title">家庭成员</text>
+          <text class="card-desc">
+            当前 {{spaceStatus.isInFamily ? spaceStatus.memberCount + '人' : '个人模式'}}
+          </text>
+        </view>
+        <view class="card-arrow">
+          <text>›</text>
+        </view>
+      </view>
+      <view class="card-tags" wx:if="{{spaceStatus.isInFamily}}">
+        <view class="tag"><text>✉️</text><text>邀请</text></view>
+        <view class="tag"><text>👤</text><text>成员</text></view>
+        <view class="tag"><text>📊</text><text>空间</text></view>
+      </view>
+    </view>
+
+  </view>
+
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

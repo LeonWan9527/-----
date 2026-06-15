@@ -32,7 +32,7 @@ exports.main = async (event, context) => {
         touser: openid,
         templateId,
         data,
-        page: '/pages/orders/orders'
+        page: '/pages/home/meal-menu/meal-menu'
       }).then(res => {
         console.log(`发送给${openid}成功`, res)
       }).catch(err => {

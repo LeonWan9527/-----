@@ -1,0 +1,154 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF8F0 0%, #FFF5EC 100%);
+  padding: 32rpx 24rpx;
+}
+
+.header {
+  text-align: center;
+  padding: 40rpx 0 32rpx;
+}
+
+.header-title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.header-emoji {
+  font-size: 48rpx;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.modules {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.module-card {
+  background: #FFF;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+  position: relative;
+}
+
+.card-left-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rpx;
+}
+
+.card-meal .card-left-bar { background: #FF6B6B; }
+.card-store .card-left-bar { background: #4ECDC4; }
+.card-family .card-left-bar { background: #FF8C69; }
+
+.card-content {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  gap: 16rpx;
+}
+
+.card-icon-wrap {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-meal .card-icon-wrap { background: #FFF0F0; }
+.card-store .card-icon-wrap { background: #F0FFFD; }
+.card-family .card-icon-wrap { background: #FFF5F0; }
+
+.card-icon {
+  font-size: 40rpx;
+}
+
+.card-info {
+  flex: 1;
+}
+
+.card-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.card-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.card-arrow {
+  font-size: 36rpx;
+  color: #CCC;
+}
+
+.card-tags {
+  display: flex;
+  gap: 12rpx;
+  padding: 0 24rpx 20rpx;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  background: #F5F5F5;
+  border-radius: 20rpx;
+  padding: 6rpx 16rpx;
+  font-size: 22rpx;
+  color: #666;
+}
+
+.status-card {
+  background: #FFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06);
+}
+.status-info-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.loading-wrap {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}

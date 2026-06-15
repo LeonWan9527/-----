@@ -1,0 +1,17 @@
+<view class="container" wx:if="{{!loading && dish}}">
+  <view class="hero">
+    <image class="hero-img" src="{{dish.image}}" mode="aspectFill" wx:if="{{dish.image}}" />
+    <view class="hero-placeholder" wx:if="{{!dish.image}}"><text class="hero-emoji">{{dish.category.slice(0, 2)}}</text></view>
+  </view>
+  <view class="info-section">
+    <view class="info-header"><text class="info-name">{{dish.name}}</text><text class="info-cat">{{dish.category}}</text></view>
+    <view class="info-row" wx:if="{{dish.calories}}"><text class="info-label">热量</text><text class="info-value">{{dish.calories}}</text></view>
+    <view class="info-row" wx:if="{{dish.description}}"><text class="info-label">描述</text><text class="info-value">{{dish.description}}</text></view>
+    <view class="info-row" wx:if="{{dish.ingredients}}"><text class="info-label">食材</text><text class="info-value">{{dish.ingredients}}</text></view>
+  </view>
+  <view class="actions">
+    <view class="btn-edit" bindtap="goToEdit"><text>✏️ 编辑</text></view>
+    <view class="btn-delete" bindtap="deleteCurrent"><text>🗑️ 删除</text></view>
+  </view>
+</view>
+<view class="loading-tip" wx:if="{{loading}}"><text>加载中...</text></view>

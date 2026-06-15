@@ -1,0 +1,63 @@
+<view class="container">
+  <view class="hero-area">
+    <text class="hero-emoji">🎯</text>
+    <text class="hero-title">今天吃什么？</text>
+    <text class="hero-sub">让收藏门店帮你做决定</text>
+  </view>
+
+  <view class="filter-bar" bindtap="toggleFilters">
+    <text>🔍 筛选条件</text>
+    <view class="filter-tags">
+      <text class="ftag" wx:if="{{filters.rating > 0}}">{{filters.rating}}星以上</text>
+      <text class="ftag" wx:if="{{filters.maxDistance > 0}}">{{filters.maxDistance / 1000}}km内</text>
+      <text class="ftag" wx:if="{{filters.categories.length > 0}}">{{filters.categories.length}}个类别</text>
+      <text class="ftag" wx:if="{{filters.priceMin > 0 || filters.priceMax > 0}}">¥{{filters.priceMin || 0}}-{{filters.priceMax || '不限'}}</text>
+    </view>
+    <text class="toggle-icon">{{showFilters ? '▲' : '▼'}}</text>
+  </view>
+
+  <view class="filter-panel" wx:if="{{showFilters}}">
+    <view class="f-row"><text class="f-label">最低星级</text><view class="star-picker"><view class="star {{index < filters.rating ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this" bindtap="setStar" data-star="{{item}}"><text>{{index < filters.rating ? '★' : '☆'}}</text></view></view></view>
+    <view class="f-row"><text class="f-label">类别</text><view class="tag-grid"><view class="tag {{filters.categories.indexOf(item) >= 0 ? 'active' : ''}}" wx:for="{{allCategories}}" wx:key="*this" bindtap="toggleCategory" data-category="{{item}}"><text>{{item}}</text></view></view></view>
+    <view class="f-row"><text class="f-label">距离(km)</text><slider min="0" max="20" step="1" value="{{filters.maxDistance / 1000}}" bindchange="onDistSlide" activeColor="#4ECDC4" block-size="18" /><text class="f-val">{{filters.maxDistance > 0 ? filters.maxDistance / 1000 + 'km' : '不限'}}</text></view>
+    <view class="f-row price-row"><text class="f-label">人均</text><input class="f-inp" type="digit" placeholder="最低" value="{{filters.priceMin}}" bindinput="onPriceMinInput" /><text class="f-dash">~</text><input class="f-inp" type="digit" placeholder="最高" value="{{filters.priceMax}}" bindinput="onPriceMaxInput" /></view>
+  </view>
+
+  <view class="roll-area" wx:if="{{!result && !picking}}">
+    <view class="roll-btn" bindtap="doPick">
+      <text class="roll-icon">🎲</text>
+      <text class="roll-text">随机抽一家</text>
+      <text class="roll-sub">点击试试手气</text>
+    </view>
+  </view>
+
+  <view class="rolling-area" wx:if="{{picking}}">
+    <text class="rolling-icon">🎰</text>
+    <text class="rolling-text">正在为你挑选...</text>
+  </view>
+
+  <view class="result-area" wx:if="{{result}}">
+    <view class="result-card">
+      <text class="r-badge">就决定是它了！</text>
+      <text class="r-name">{{result.name}}</text>
+      <view class="r-stars"><text wx:for="{{[1,2,3,4,5]}}" wx:key="*this">{{result.rating >= item ? '★' : '☆'}}</text></view>
+      <view class="r-tags">
+        <text class="r-tag">{{result.category}}</text>
+        <text class="r-tag" wx:if="{{result.avgPricePerPerson}}">¥{{result.avgPricePerPerson}}/人</text>
+        <text class="r-tag" wx:if="{{result.distanceText}}">{{result.distanceText}}</text>
+      </view>
+      <text class="r-addr" wx:if="{{result.address}}">📍 {{result.address}}</text>
+      <view class="r-actions">
+        <view class="r-btn primary" bindtap="goToDetail"><text>就这家了！</text></view>
+        <view class="r-btn" bindtap="rePick"><text>🔄 换一个</text></view>
+        <view class="r-btn" bindtap="markVisited"><text>✅ 去过了</text></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-result" wx:if="{{!result && hasSearched && !picking}}">
+    <text class="empty-icon">🔍</text>
+    <text>没有符合条件的门店</text>
+    <text class="empty-hint">试试放宽筛选条件~</text>
+  </view>
+</view>

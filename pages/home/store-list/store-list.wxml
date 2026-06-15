@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="main-layout">
+    <scroll-view class="left-bar" scroll-y>
+      <view class="cat-item {{currentCategory === item.value ? 'active' : ''}}" wx:for="{{categories}}" wx:key="value" bindtap="switchCategory" data-category="{{item.value}}">
+        <text class="cat-emoji">{{item.icon}}</text>
+        <text class="cat-name">{{item.label}}</text>
+      </view>
+    </scroll-view>
+
+    <scroll-view class="right-content" scroll-y>
+      <view class="top-tools">
+        <view class="tool-btn pick-btn" bindtap="goToPick"><text>🎲 不知道吃啥就点我</text></view>
+        <view class="tool-btn share-btn" bindtap="goToShare"><text>📤</text></view>
+        <view class="tool-btn add-btn" bindtap="goToAdd"><text>+ 新增</text></view>
+      </view>
+
+      <view class="store-list" wx:if="{{!loading}}">
+        <view class="store-card" wx:for="{{filteredStores}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
+          <image class="card-img" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" />
+          <view class="card-img card-placeholder" wx:if="{{!item.image}}"><text>🍽️</text></view>
+          <view class="card-info">
+            <text class="card-name">{{item.name}}</text>
+            <view class="card-stars">
+              <text wx:for="{{[1,2,3,4,5]}}" wx:for-item="s" wx:key="*this">{{item.rating >= s ? '★' : '☆'}}</text>
+            </view>
+            <view class="card-row3">
+              <text class="card-cat">{{item.category}}</text>
+              <text class="card-price" wx:if="{{item.avgPricePerPerson}}">¥{{item.avgPricePerPerson}}/人</text>
+              <text class="card-visit" wx:if="{{item.visitCount}}">去过{{item.visitCount}}次</text>
+            </view>
+            <text class="card-addr" wx:if="{{item.address}}">{{item.address}}</text>
+          </view>
+        </view>
+        <view class="empty" wx:if="{{filteredStores.length === 0}}">
+          <text class="empty-emoji">🍽️</text>
+          <text>还没有收藏门店</text>
+          <view class="empty-btn" bindtap="goToAdd"><text>添加第一家</text></view>
+        </view>
+      </view>
+      <view class="loading-tip" wx:if="{{loading}}"><text>加载中...</text></view>
+    </scroll-view>
+  </view>
+</view>
